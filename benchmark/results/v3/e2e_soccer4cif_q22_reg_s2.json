@@ -1,0 +1,62 @@
+{
+  "blind_video_only_verification": true,
+  "carrier": "magnitude",
+  "carrier_contract": "stable-carriers-video-only-v1",
+  "carrier_profile_id": "0ab7ef00c2544a144b5e76d5465c2a26bcfadbc3de27803459faa7cd8ad762dc",
+  "carriers_used": 70520,
+  "chunk_bytes": 4638,
+  "codec_policy": "h264-baseline-cavlc/canonical-h264-carrier-normalized-sha256-v2/full-rbsp/tagged-raw-segments/segmentation=annexb-access-unit-exact-partition-v1",
+  "codec_policy_id": "80b3ee07de79d617ddc9b6d59955063f324f42ee35bc6c1d0066590069067b43",
+  "commitment_bytes_in_video": 0,
+  "credential_linkage": null,
+  "decoded_quality": {
+    "psnr_average_db": 50.546094,
+    "psnr_is_lossless": false,
+    "ssim_all": 0.999901
+  },
+  "envelope_bytes": 8741,
+  "expected_envelope_bytes": 8741,
+  "frame_quality": {
+    "frames": 600,
+    "frames_modified": 200,
+    "frames_modified_fraction": 0.3333,
+    "luma_psnr_all_frames_db": 48.785,
+    "luma_psnr_modified_frames_db": 44.014,
+    "luma_psnr_worst_frame_db": 36.532
+  },
+  "frames_per_segment": 100,
+  "gop_policy": "all-intra",
+  "input_video": "soccer_4cif_q22_g1.h264",
+  "input_video_sha256": "ca7903a496d9dbfe1b43a333b3cad47785be0a005e629e3bf23576a70fc15a07",
+  "mode": "registered-commitment",
+  "output_video_sha256": "62df6c2d36d259b40327bac05d9c04efffdb53615de4ee26214af99af77f9a7a",
+  "p_slice_tamper_reason": null,
+  "p_slice_tamper_rejected": null,
+  "parameter_id": "5544ab987c622c71fa3bad19e19b33fe1a68edd199cbecab1bbb3becbd47c593",
+  "parameter_set": "bdlop-open-128-v3",
+  "payload_absent_from_output": true,
+  "payload_range_bytes": null,
+  "proof_bytes": 8672,
+  "protocol": "bdlop-open-v1 in-band H.264 CAVLC",
+  "replay_rejected": null,
+  "security_status": "research prototype; self-implemented published protocol; unaudited",
+  "segments_used": 2,
+  "slice_nal_comparison": {
+    "idr_slices": 600,
+    "idr_slices_changed": 200,
+    "nal_count_matches": true,
+    "nal_units": 1801,
+    "non_idr_slices": 0,
+    "non_idr_slices_identical": 0,
+    "other_nal_units_changed": 0
+  },
+  "statement_id": "20dcb7a6ccc3203d145319a175d11e99a26ba1358e3483143e80e94187c2fb56",
+  "tamper_reason": "not run (--skip-security-checks)",
+  "tamper_rejected": null,
+  "timings_s": {
+    "embed_s": 457.993,
+    "verify_s": 216.821
+  },
+  "trailing_rbsp_zero_tamper": null,
+  "verify_reason": "ok"
+}

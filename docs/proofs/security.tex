@@ -1,0 +1,598 @@
+% Security model and analysis of the composed lattice-ZK video system.
+%
+% Intended use in main.tex: replace the informal "Security analysis" section
+% by \input{sections/security}, and after \appendices add
+% \input{sections/security_appendix}. Requires amsmath, amssymb, amsthm and the
+% theorem environments definition, lemma, theorem defined in main.tex. Extra
+% bibliography entries are in sections/security_refs.bib
+% (\bibliography{references,sections/security_refs}).
+%
+% Every code reference is to commit ea96d60 of feature/lattice-pq-stack.
+
+\providecommand{\Rq}{\mathcal{R}_q}
+\providecommand{\norm}[1]{\lVert #1 \rVert}
+\providecommand{\Adv}{\mathsf{Adv}}
+\providecommand{\pid}{\mathit{pid}}
+\providecommand{\Cset}{\mathcal{C}}
+\providecommand{\Cdiff}{\bar{\mathcal{C}}}
+\providecommand{\Com}{\mathsf{Com}}
+\providecommand{\vid}{\mathsf{vid}}
+\providecommand{\Hfs}{H_{\mathsf{fs}}}
+\providecommand{\Stmt}{\mathsf{Stmt}}
+\providecommand{\Canon}{\mathsf{Canon}}
+\providecommand{\MSIS}{\textsf{M-SIS}}
+\providecommand{\MLWE}{\textsf{M-LWE}}
+\providecommand{\epszk}{\varepsilon_{\mathsf{zk}}}
+\providecommand{\Amax}{A_{\max}}
+
+\section{Mô hình và phân tích an toàn}
+\label{sec:security-model}
+
+Mục này phát biểu hệ thống chứng minh được điều gì và dưới những giả thiết nào.
+Mọi kết quả đều nằm trong mô hình oracle ngẫu nhiên cổ điển (ROM). Không có định
+lý nào trong mô hình oracle ngẫu nhiên lượng tử (QROM) được khẳng định
+(Mục~\ref{sec:sec-qrom}). Các chứng minh đầy đủ nằm trong
+Phụ lục~\ref{app:security-proofs}; việc kiểm tra chéo từng định nghĩa đối chiếu
+với phần hiện thực nằm trong Phụ lục~\ref{app:code-check}.
+
+\subsection{Ký hiệu, tham số và giả thiết}
+\label{sec:sec-notation}
+
+Đặt $\mathcal R=\mathbb Z[X]/(X^N+1)$ và $\Rq=\mathcal R/q\mathcal R$, với
+$N=256$ và số nguyên tố $q=2^{30}-35\equiv5\pmod 8$. Khóa cam kết là
+$\mathsf{ck}=(B_1,b_2)$ với $B_1=[I_n\,|\,B_1']\in\Rq^{n\times k}$,
+$b_2=[0^n\,|\,1\,|\,b_2']\in\Rq^{1\times k}$, $k=n+\lambda+1$, $n=7$, $\lambda=7$ (nên $k=15$).
+$S_1$ là tập các đa thức có hệ số trong $\{-1,0,1\}$. Với một thông điệp
+$m\in\Rq$ và $r\in S_1^k$,
+$\Com(m;r)=(t_1,t_2)=(B_1r,\ \langle b_2,r\rangle+m)$. Tập thách thức là
+$\Cset=\{c\in\mathcal R:\norm{c}_\infty=1,\ \norm{c}_1=\kappa\}$ với
+$\kappa=60$, nên $|\Cset|=\binom{256}{60}2^{60}=2^{257.01}$; tập hiệu của nó
+là $\Cdiff=\{c-c':c\neq c'\in\Cset\}$. Các mặt nạ đều (uniform) trên
+$Y=[-\gamma+1,\gamma]^{kN}$ với $\gamma=2^{17}$; các đáp ứng được chấp nhận khi
+và chỉ khi chúng nằm trong $Z=[-B,B]^{kN}$, $B=\gamma-\kappa-1$. Chúng tôi dùng
+$\norm{fv}_\infty\le\norm{f}_1\norm{v}_\infty$ xuyên suốt. Các đại lượng cụ thể
+dùng trong các cận được tập hợp trong Bảng~\ref{tab:sec-numbers}.
+
+\begin{table}[t]
+\centering
+\caption{Các đại lượng cụ thể cho \texttt{bdlop-open-128-v3}}
+\label{tab:sec-numbers}
+\footnotesize
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Value \\
+\midrule
+$|\Cset|$ & $2^{257.01}$\\
+Fiat--Shamir seed length & 256 bits\\
+$p_{\mathrm{acc}}=((2B+1)/2\gamma)^{kN}$ (opening, $kN=3\,840$) & $0.1698$\\
+$p_{\mathrm{acc}}^2$ (equality proof) & $0.0288$\\
+Attempt cap $\Amax$ (opening; equality) & $512$; $4\,096$\\
+$(1-p_{\mathrm{acc}})^{512}$; $(1-p_{\mathrm{acc}}^2)^{4096}$ & $2^{-137.5}$; $2^{-173.0}$\\
+$\eta=nN\log_2(2B+1)$ (min-entropy of $w$) & $32\,254.81$ bits\\
+$\beta=8\kappa B$ (M-SIS bound) & $62\,885\,280\approx2^{25.91}$\\
+$2\kappa+2B$ (one honest, one relaxed opening) & $262\,142\approx2^{18.0}$\\
+$\sqrt{q/2}$ (invertibility threshold) & $23\,170.5$\\
+$3^{kN}q^{-(n+1)N}$ & $\approx2^{-55\,354}$\\
+Statement $x$ & 274 bytes\\
+Commitment / opening proof & 7\,680 / 8\,672 bytes\\
+Envelope, in-band / registered & 16\,421 / 8\,741 bytes\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}[Hiệu của các thách thức là khả nghịch]
+\label{lem:invertible}
+Mọi $f\in\Cdiff$ đều khả nghịch trong $\Rq$.
+\end{lemma}
+\begin{proof}
+Vì $q\equiv5\pmod8$, $X^N+1$ tách theo modulo $q$ thành đúng hai nhân tử bất
+khả quy, và mọi $y\in\Rq$ khác không với $\norm{y}_\infty<q^{1/2}/\sqrt2$ đều
+khả nghịch (Lyubashevsky--Seiler~\cite{ref:ls18}, Hệ quả~1.2 với $k=2$). Mọi
+$f\in\Cdiff$ đều khác không với $\norm{f}_\infty\le2<23\,170$. Hàm khởi tạo của
+bộ tham số bắt buộc cả hai điều kiện (\texttt{params.py:49--51},
+\texttt{ring.py:52--58}).
+\end{proof}
+
+\begin{definition}[Các phần mở]
+\label{def:relaxed}
+Một \emph{phần mở nới lỏng} của $t=(t_1,t_2)$ là một cặp $(\bar r,f)$ với
+$f\in\Cdiff$, $\norm{\bar r}_\infty\le2B$ và $ft_1=B_1\bar r$. Nó xác định thông
+điệp $\bar m=t_2-f^{-1}\langle b_2,\bar r\rangle$, là $\bar m$ duy nhất thỏa
+$ft_2=\langle b_2,\bar r\rangle+f\bar m$ (Bổ đề~\ref{lem:invertible}). Một
+\emph{phần mở trung thực} là $(r,1)$ với $r\in S_1^k$ và $t_1=B_1r$, có thông
+điệp $t_2-\langle b_2,r\rangle$; đó là thứ mà một lần tiết lộ bộc lộ ra.
+\end{definition}
+
+\paragraph{Các giả thiết}
+$\Adv^{\MSIS}$ là lợi thế của việc tìm $x\in\mathcal R^k$ với
+$B_1x\equiv0\pmod q$, $0<\norm{x}_\infty\le\beta=8\kappa B$, cho $B_1'$ đều.
+$\Adv^{\MLWE}$ là lợi thế của việc phân biệt $(A,As+e)$ với đều, cho
+$A\in\Rq^{(n+1)\times\lambda}$ đều và $s\in S_1^\lambda$, $e\in S_1^{n+1}$.
+Đây là hai thể hiện được ước lượng ở 172/156 và 164/150 bit (core-SVP cổ
+điển/lượng tử; M-SIS $\beta=589$, M-LWE lai đối ngẫu $\beta=564/567$, primal
+169/153; \texttt{research/bdlop\_params/CROSSCHECK.md}, mục
+\texttt{bdlop-open-128-v3}); cả hai đều trên 128 bit lượng tử. (Với bộ cũ
+\texttt{bdlop-open-128-v2}, $n=6$, M-SIS là 140/127 bit, chỉ vừa dưới 128 bit
+lượng tử.) Mọi nghiệm M-SIS trong mục này đều có chuẩn tối đa $\beta$, nên không
+cần thêm giả thiết lưới nào nữa.
+$\Adv^{\mathsf{cr}}_{\mathsf{SHA2}}$ và $\Adv^{\mathsf{cr}}_{\mathsf{SHA3}}$ là
+các lợi thế tìm va chạm đối với SHA-256 và SHA3-256, và
+$\Adv^{\mathsf{euf\text{-}cma}}_{\mathsf{ML\text{-}DSA}}$ là lợi thế EUF-CMA đối
+với ML-DSA-65~\cite{ref:fips204}.
+
+\paragraph{Các oracle ngẫu nhiên}
+Chúng tôi mô hình hóa như các oracle ngẫu nhiên độc lập các thể hiện SHAKE-256
+được dùng cho hạt giống thách thức Fiat--Shamir $\Hfs$ (và $H_{\mathsf{eq}}$ cho
+chứng minh đẳng thức), phép mở rộng thách thức $G:\{0,1\}^{256}\to\Cset$
+(\textsf{SampleInBall}), luồng mặt nạ, phép mở rộng khóa, và hàm băm phòng hộ
+(hedging) SHA3-256. Với chứng minh nhị phân và chứng minh khoảng tải trọng
+(Mục~\ref{sec:binary-proof}) còn có bốn oracle hạt giống $H_1,\dots,H_4$ (thẻ
+\texttt{lift-challenge}, \texttt{check-challenge}, \texttt{combine-challenge},
+\texttt{fiat-shamir} dưới tiền tố \texttt{bdlop-binary/v1/} hoặc
+\texttt{bdlop-payload-range/v1/}) và phép mở rộng thách thức
+$\mathsf{Expand}$, từ một hạt giống 256 bit tới một dãy phần tử đều của
+$\mathbb Z_q$ (thẻ \texttt{expand} dưới cùng
+các tiền tố, chung cho ba vòng $\gamma$, $(\rho,\mu,\rho^L)$, $\alpha$), cùng
+các luồng nhân chứng phụ trợ và mặt nạ của chúng; thách thức cuối của các chứng
+minh đó cũng là $c=G(s_4)$. $\mathsf{Expand}$, như $G$, đều chính xác trên một
+đầu vào mới (lấy mẫu loại bỏ chính xác trên $\mathbb Z_q$). Các thẻ miền của chúng là không-tiền-tố đôi một
+(Phụ lục~\ref{app:code-check}), nên một oracle SHAKE-256 tách thành các oracle
+độc lập. $G$ đều chính xác trên $\Cset$ với một đầu vào mới: các dấu và các chỉ
+số Fisher--Yates được rút bằng lấy mẫu loại bỏ chính xác. Phép mở rộng khóa
+dưới dạng một oracle ngẫu nhiên làm cho $\mathsf{ck}$ đều; đó là một khóa toàn
+cục duy nhất được dẫn xuất từ một hạt giống công khai (không có khóa riêng cho
+từng người dùng). $Q_H$ ký hiệu tổng số truy vấn oracle ngẫu nhiên của đối thủ,
+bao gồm cả những truy vấn được thực hiện thay mặt nó bởi các truy vấn kiểm
+chứng, cộng thêm một.
+
+\subsection{Cú pháp của lược đồ hợp thành}
+\label{sec:sec-syntax}
+
+Tầng vận chuyển là một tập các hàm tất định của một hồ sơ vật mang đã ghim
+$\mathsf{prof}$ và một khóa đồng bộ $k_s$: $\mathsf{Place}(\vid,\ell)$ trả về
+các vị trí vật mang có thứ tự $P$ cho một envelope $\ell$ byte;
+$\Canon(\vid,P)$ trả về digest đã chuẩn hóa theo vật mang $D$;
+$\mathsf{Write}(\vid,P,E)$ ghi envelope $E$ vào các vật mang;
+$\mathsf{Read}(\vid)$ trả về $(E,P,D)$ hoặc $\bot$. \emph{Tính đúng đắn vận
+chuyển} nghĩa là $\mathsf{Read}(\mathsf{Write}(\vid,P,E))=(E,P,\Canon(\vid,P))$
+với $P=\mathsf{Place}(\vid,|E|)$; đó là một tính chất hàm, và việc nó thất bại
+chỉ gây ra từ chối.
+
+\begin{itemize}
+\item $\mathsf{Setup}$: cố định bộ tham số, $\pid$ (một digest SHA3-256 của tất
+  cả các tham số và hạt giống thiết lập) và $\mathsf{ck}$.
+\item $\mathsf{RegKeyGen}$, $\mathsf{RegSign}$: bên phát hành nắm một cặp khóa
+  ML-DSA-65 $(\mathit{pk}_I,\mathit{sk}_I)$ và ký một sổ đăng ký
+  $\mathsf{Reg}=(e,\Delta)$: một epoch và một tập các mô tả quan hệ. Một mô tả
+  băm $\pid$, khóa, module quan hệ và chính sách (chính sách codec và hồ sơ vật
+  mang); trong chế độ đã đăng ký nó còn băm một cam kết chứng chỉ $t_c$.
+\item $\mathsf{Pins}$: cho $\mathsf{Reg}$, $\mathit{pk}_I$, $\mathsf{prof}$,
+  một ngưỡng chống quay lui $e_{\min}$ và (chế độ đã đăng ký) $t_c$, kiểm tra
+  chữ ký, tính lại mô tả kỳ vọng, đòi hỏi đúng một kết quả khớp, và xuất ra
+  $\mathsf{pins}=(\mathit{rid},\mathit{root},e,\mathit{cpid},
+  \mathit{prof\_id})$, hoặc thất bại.
+\item $\mathsf{Issue}$: rút một thách thức đều 32 byte $N_s$ và lưu nó cùng ràng
+  buộc $\mathsf{bind}(\mathsf{pins})$ và một thời điểm hết hạn.
+\item $\mathsf{Embed}$: trên vật phủ $\vid$, tải trọng $p$ (in-band) hoặc chứng
+  chỉ $(t_c,r_c)$ (đã đăng ký), $\mathsf{pins}$ và $N_s$: tính
+  $P=\mathsf{Place}(\vid,\ell)$ từ một placeholder bằng không có độ dài cuối
+  cùng $\ell$, $D=\Canon(\vid,P)$ và $x=\Stmt(\mathsf{pins},N_s,P,D)$; với
+  in-band, lấy mẫu $r\leftarrow S_1^k$, đặt $t=\Com(\mathsf{enc}(p);r)$; chứng
+  minh $\pi\leftarrow\mathsf{P}(x,t,r)$; lập $E=\texttt{"ZKLB"}\|1\|\pid\|N_s\|t\|\pi$
+  (hoặc $\texttt{"ZKLR"}\|1\|\pid\|N_s\|\pi$) và xuất ra
+  $\mathsf{Write}(\vid,P,E)$ và, với in-band, phần mở $(p,r)$.
+\item $\mathsf{Verify}$: trên $\vid^*$: $(E^*,P^*,D^*)=\mathsf{Read}(\vid^*)$;
+  phân tích $E^*$ một cách nghiêm ngặt; lấy $N_s^*$ từ $E^*$ (chế độ có lưu
+  trữ) hoặc dùng một $N_s$ cố định (chế độ không trạng thái);
+  $x^*=\Stmt(\mathsf{pins},N_s^*,P^*,D^*)$; chấp nhận khi và chỉ khi
+  $\mathsf{V}(x^*,t^*,\pi^*)=1$ với $t^*$ từ $E^*$ (in-band) hoặc $t_c$ đã ghim
+  (đã đăng ký) và, trong chế độ có lưu trữ, $N_s^*$ còn sống đối với
+  $\mathsf{bind}(\mathsf{pins})$ và được tiêu thụ một cách nguyên tử.
+\item $\mathsf{VerDisc}$: chấp nhận $(E,p,r)$ khi và chỉ khi $(r,1)$ là một phần
+  mở trung thực của cam kết trong $E$ tới $\mathsf{enc}(p)$.
+\item $\mathsf{Link}$, $\mathsf{VerLink}$: chứng minh đẳng thức
+  $\Pi_{\mathsf{eq}}$ trên hai cam kết, được ràng buộc vào một digest ngữ cảnh
+  $\mathit{lx}=\mathrm{SHA3}(\text{tag}\|\pid\|\text{ngữ cảnh có tiền tố độ dài})$.
+\end{itemize}
+
+Phát biểu là chuỗi 274 byte
+\begin{multline*}
+\Stmt=\mathtt{u16}(1)\|\mathit{rid}\|\pid\|\mathit{root}\|\mathtt{u64}(e)\|N_s\|
+\mathit{cpid}\|\mathit{prof\_id}\\
+\|\mathtt{u64}(|P|)\|\mathrm{SHA256}(P)\|V,\quad
+V=\mathrm{SHA256}(\text{tag}\|D),
+\end{multline*}
+với $\mathrm{SHA256}(P)$ được lấy trên một mã hóa JSON chuẩn tắc của các vị trí
+có thứ tự. Chứng minh mở $\Pi_{\mathsf{open}}$ xuất ra $\pi=(h,z)$ với
+$h=\Hfs(\text{tag}\|\pid\|\mathtt{u64}(|x|)\|x\|\mathsf{enc}(t)\|\mathsf{enc}(w))$,
+$w=B_1y$, $c=G(h)$, $z=y+cr\in Z$; bên kiểm chứng tính lại $w'=B_1z-ct_1$ và
+kiểm tra $h$. Mọi trường sau $x$ đều có độ dài được cố định bởi $\pid$, nên đầu
+vào của hàm băm giải mã được một cách duy nhất.
+
+\subsection{Mô hình đối thủ}
+\label{sec:sec-adversary}
+
+Đối thủ $\mathcal A$ là một thuật toán xác suất cổ điển. Nó kiểm soát mọi kênh,
+chọn các vật phủ và các tải trọng, biết $k_s$ (không tính chất nào dưới đây phụ
+thuộc vào tính bí mật của nó), và có các oracle sau. $\mathcal O_{\mathsf{Iss}}$
+trả về một $N_s$ mới. $\mathcal O_{\mathsf{Emb}}(\vid,p,N_s)$ chạy một
+$\mathsf{Embed}$ in-band trung thực và trả về video stego;
+$\mathcal O_{\mathsf{EmbR}}(j,\vid,N_s)$ làm điều tương tự cho chứng chỉ đã đăng
+ký của bên nắm giữ trung thực $j$. Chúng tôi cho phép các oracle này chứng minh
+các phát biểu $x$ tùy ý do $\mathcal A$ chọn, điều này chỉ làm mạnh thêm các kết
+quả. Các đầu ra của chúng tạo thành danh sách $L$ các bộ ba $(x,t,\pi)$.
+$\mathcal O_{\mathsf{Ver}}$ chạy $\mathsf{Verify}$ với kho dùng chung.
+$\mathcal O_{\mathsf{Link}}$ trả về các chứng minh liên kết trung thực giữa các
+cam kết đã ghi. $\mathcal O_{\mathsf{Disc}}(i)$ trả về phần mở của cam kết trung
+thực thứ $i$ và đánh dấu nó là \emph{đã tiết lộ}.
+$\mathcal O_{\mathsf{Reg}}(e,\Delta,T)$ khiến bên phát hành ký một sổ đăng ký
+với epoch $e$ mà các mô tả của nó là các mô tả in-band $\Delta$ và các mô tả đã
+đăng ký mà bên phát hành tính từ các cam kết chứng chỉ trong $T$, tất cả do
+$\mathcal A$ chọn; $T_{\mathsf{reg}}$ là hợp của mọi $T$ đã truy vấn. (Một bên
+phát hành chỉ ký một mô tả đã đăng ký cho một chứng chỉ mà nó đã thẩm định, nên
+các mô tả đã đăng ký chỉ đi vào qua $T$.) $Q_P$ chặn số chứng minh được tạo bởi
+các bên trung thực.
+
+Bên phát hành và bên kiểm chứng là trung thực; kho phiên là tuyến tính hóa được
+(linearizable) và bền vững. Việc làm hỏng bên nắm giữ là tĩnh (đối thủ đăng ký
+các chứng chỉ của riêng nó qua $\mathcal O_{\mathsf{Reg}}$); tiết lộ là hình
+thức làm hỏng thích nghi duy nhất, và các cam kết đã tiết lộ bị loại khỏi các
+điều kiện thắng. Các kênh phụ, lỗi codec, và tính đúng đắn của tầng vận chuyển
+nằm ngoài phạm vi.
+
+\subsection{Tính không tiết lộ tri thức của chứng minh Fiat--Shamir-with-aborts}
+\label{sec:sec-zk}
+
+\begin{lemma}[Chấp nhận độc lập với nhân chứng]
+\label{lem:hvzk}
+Với mọi $r\in S_1^k$ và $c\in\Cset$, một lần thử với $y\leftarrow Y$ được chấp
+nhận với xác suất đúng bằng $p_{\mathrm{acc}}$, và với điều kiện được chấp nhận
+thì $z=y+cr$ đều trên $Z$.
+\end{lemma}
+\noindent
+Mỗi hệ số $v$ của $cr$ thỏa $|v|\le\kappa$, nên $2B+1$ giá trị
+$z_i\in[-B,B]$ tương ứng với các mặt nạ $z_i-v\in[-\gamma+1,\gamma-1]\subset
+[-\gamma+1,\gamma]$, mỗi cái có xác suất $1/2\gamma$.
+
+\begin{lemma}[Mô phỏng]
+\label{lem:sim}
+Tồn tại một bộ mô phỏng mà, chỉ với $(x,t)$ và quyền lập trình $\Hfs$, xuất ra
+các chứng minh có phân phối hợp với các oracle ngẫu nhiên nằm trong khoảng
+\begin{multline*}
+\epszk(Q_P,Q_H)=2Q_P(Q_H+Q_P)2^{-256}\\
++(\Amax+1)Q_P\bigl(Q_H+(\Amax+1)Q_P\bigr)2^{-\eta}
+\end{multline*}
+so với $Q_P$ chứng minh thực, với mọi đối thủ thực hiện $Q_H$ truy vấn. Điều
+tương tự đúng cho $\Pi_{\mathsf{eq}}$ với $p_{\mathrm{acc}}^2$ thay cho $p_{\mathrm{acc}}$.
+\end{lemma}
+\noindent
+Bộ mô phỏng lấy mẫu số lần thử từ phân phối hình học bị cắt cụt với tham số
+$p_{\mathrm{acc}}$, xuất ra $\bot$ với xác suất $(1-p_{\mathrm{acc}})^{\Amax}$,
+và ngược lại lấy mẫu $h\leftarrow\{0,1\}^{256}$, $z\leftarrow Z$, đặt
+$w=B_1z-G(h)t_1$ và lập trình $\Hfs$ tại $(\pid,x,t,w)$. Bước tế nhị là các truy
+vấn oracle ngẫu nhiên mà bên chứng minh thực thực hiện trong các lần thử bị loại
+và không bao giờ tiết lộ: các phân tích trước đây về Fiat--Shamir with aborts đã
+xử lý sai việc tái lập trình tương ứng trong bước CMA-to-NMA, như được Barbosa
+và cộng sự~\cite{ref:barbosa} chỉ ra và sửa chữa, và được Devevey và cộng
+sự~\cite{ref:devevey} phân tích chi tiết. Ở đây bước này được giải quyết trong
+ROM cổ điển nhờ hai sự kiện đặc thù của hiện thực này: sự chấp nhận là
+\emph{hoàn toàn} độc lập với nhân chứng và với $c$ (Bổ đề~\ref{lem:hvzk}), và
+mọi điểm truy vấn ẩn đều chứa $w=B_1y$ có min-entropy ít nhất $\eta$ (bởi vì
+$B_1=[I_n|B_1']$). Tính độc lập chính xác cũng có nghĩa là số lần thử không rò
+rỉ gì, dù rằng ngoài ra phần hiện thực không chạy trong thời gian hằng.
+
+\subsection{Tính đúng đắn tri thức và ràng buộc vào video}
+\label{sec:sec-soundness}
+
+\begin{definition}[Ràng buộc video trích xuất được qua mô phỏng]
+\label{def:se}
+Trong thí nghiệm $\mathsf{SE}$, $\mathcal A$ tương tác với mọi oracle và xuất
+ra $\vid^*$. Gọi $x^*$ là phát biểu mà bên kiểm chứng tính lại từ $\vid^*$ và
+các mục ghim của chính nó, và $(t^*,\pi^*)$ là cam kết và chứng minh mà nó kiểm
+chứng. $\mathcal A$ \emph{thắng} nếu $\mathsf{Verify}$ chấp nhận và
+$(x^*,t^*,\pi^*)\notin L$. Một bộ trích xuất $\mathcal E^{\mathcal A}$
+\emph{thành công} nếu nó xuất ra $x^*$ và một phần mở nới lỏng của $t^*$, trong
+đó $x^*$ là phát biểu của bên kiểm chứng trong một lần chạy thắng của $\mathcal A$.
+\end{definition}
+
+\begin{theorem}[Tính đúng đắn tri thức ràng buộc vào phát biểu]
+\label{thm:se}
+Giả sử $\mathcal A$ thắng $\mathsf{SE}$ với xác suất $\varepsilon$. Tồn tại một
+bộ trích xuất $\mathcal E$ chạy $\mathcal A$ hai lần với các oracle được mô
+phỏng và thành công với xác suất $\varepsilon_{\mathsf{ext}}$ sao cho
+\begin{multline*}
+\varepsilon\le\epszk(Q_P,Q_H)+\Adv^{\MSIS}+Q_H2^{-256}\\
++\sqrt{Q_H\bigl(\varepsilon_{\mathsf{ext}}+Q_H2^{-256}+2^{-257}\bigr)}.
+\end{multline*}
+\end{theorem}
+\noindent
+\emph{Ý tưởng chứng minh.} Thay các chứng minh trung thực bằng các chứng minh
+được mô phỏng (Bổ đề~\ref{lem:sim}). Nếu $\mathcal A$ tái dùng một điểm đã lập
+trình, tức $(x^*,t^*)=(x_i,t_i)$ và $w^*=w_i$, thì $h^*=h_i$, do đó $c^*=c_i$ và
+$B_1(z^*-z_i)=0$ với $0<\norm{z^*-z_i}_\infty\le2B$: một nghiệm M-SIS. Ngược
+lại, truy vấn $(\pid,x^*,t^*,w^*)$ của bên kiểm chứng được trả lời bằng một giá
+trị ngẫu nhiên mới, và bổ đề rẽ nhánh tổng quát của Bellare và
+Neven~\cite{ref:bn06} (Bổ đề~1) với không gian đầu ra $2^{256}$ cho hai chứng
+minh được chấp nhận có cùng $(x^*,t^*,w^*)$ và các hạt giống $h\neq h'$. Khi đó
+$c=G(h)\neq G(h')=c'$ ngoại trừ với xác suất $2^{-257}+Q_H2^{-256}$, và
+$B_1(z-z')=(c-c')t_1^*$ cho phần mở nới lỏng $(z-z',c-c')$. Hiệu thách thức là
+khả nghịch theo Bổ đề~\ref{lem:invertible}, chính điều này khiến phần mở xác
+định một thông điệp duy nhất. Bởi vì truy vấn bị rẽ nhánh chứa $x^*$, phần mở
+được ràng buộc vào đúng phát biểu do bên kiểm chứng tính lại: cam kết video, các
+vị trí vật mang, thách thức phiên, gốc sổ đăng ký và epoch, quan hệ và chính
+sách của nó. \qed
+
+Tổn thất căn bậc hai là cái giá thường thấy của việc tua lại (rewinding). Với
+$Q_H=2^{64}$, cận biến một xác suất trích xuất $2^{-128}$ thành $\varepsilon
+\lesssim2^{-32}$. Đối với tính xác thực (Định lý~\ref{thm:auth}), có một cận
+chặt nhờ hướng SelfTargetMSIS của Kiltz, Lyubashevsky và
+Schaffner~\cite{ref:kls18}, với cái giá là giả thiết phi chuẩn đó.
+
+\begin{theorem}[Tính ràng buộc đối với các phần mở nới lỏng]
+\label{thm:binding}
+Không đối thủ nào có thể xuất ra $t$ và hai phần mở của $t$, mỗi phần mở trung
+thực hoặc nới lỏng, với các thông điệp khác nhau, ngoại trừ với xác suất
+$\Adv^{\MSIS}$.
+\end{theorem}
+\noindent
+Cho $(\bar r,f,m)$ và $(\bar r',f',m')$, vector
+$x=f'\bar r-f\bar r'$ thỏa $B_1x=0$; nếu $x=0$ thì
+$\langle b_2,x\rangle=ff'(m-m')=0$, mâu thuẫn với tính khả nghịch. Chuẩn của nó
+tối đa là $2\cdot2\kappa\cdot2B=\beta$ cho hai phần mở nới lỏng, $2\kappa+2B$
+cho một trung thực và một nới lỏng, và $2$ cho hai trung thực, tất cả đều dưới
+$q/2$ (\texttt{params.py:53}), nên $x\not\equiv0$ là một nghiệm M-SIS.
+
+\noindent
+Gộp lại, các Định lý~\ref{thm:se} và~\ref{thm:binding} nói rằng: ai tạo ra một
+video in-band được chấp nhận đều bị ràng buộc vào thông điệp $\bar m$ mà bộ
+trích xuất tính ra, và bất kỳ lần tiết lộ về sau nào mà $\mathsf{VerDisc}$ chấp
+nhận đều bộc lộ một tải trọng $p$ với $\mathsf{enc}(p)=\bar m$, trừ khi M-SIS
+bị phá.
+
+\emph{Việc tiết lộ giữ cho tính ngẫu nhiên riêng tư.} Một lần tiết lộ là tải
+trọng $p$ cùng với một chứng minh đẳng thức giữa $t$ và cam kết tất định
+$\mathsf{Com}(\mathsf{enc}(p);0)$, được Fiat--Shamir ràng buộc vào một ngữ cảnh
+do bên nhận chọn (định danh phát biểu và nonce). Bên nhận biết $p$ nhưng không
+biết phần mở nào của $t$, nên nó không thể tạo các chứng minh mở mới cho $t$;
+theo tính đúng đắn của chứng minh đẳng thức, một lần tiết lộ được chấp nhận vẫn
+thỏa $\mathsf{enc}(p)=\bar m$ trừ khi M-SIS bị phá. Một phiên bản trước đây bộc
+lộ chính $r$; đây là mục~D3 trong Phụ lục~\ref{app:code-check} và đã được sửa.
+Các định lý dưới đây vẫn coi các cam kết mà \emph{phần mở} của chúng đã bị rò rỉ
+(ví dụ do lộ khóa) là đã tiết lộ.
+
+\begin{lemma}[Tính một chiều của các cam kết trung thực]
+\label{lem:row}
+Cho $\mathsf{ck}$ và $t^{(j)}=\Com(m_j;r_j)$, $j\le Q$, với
+$r_j\leftarrow S_1^k$ và các thông điệp $m_j$ được chọn thích nghi trước khi mỗi
+$t^{(j)}$ được rút, không đối thủ nào xuất ra một phần mở nới lỏng của bất kỳ
+$t^{(j)}$ nào ngoại trừ với xác suất
+$\Adv^{\mathsf{row}}_Q=\Adv^{\MSIS}+Q\bigl(\Adv^{\MLWE}+3^{kN}q^{-(n+1)N}\bigr)$.
+\end{lemma}
+\noindent
+Đặt $x=fr_j-\bar r$, nên $B_1x=0$ và $\norm{x}_\infty\le2\kappa+2B$. Nếu
+$x\neq0$ thì nó là một nghiệm M-SIS (phép rút gọn đã sinh mọi $t^{(j)}$ và biết
+$r_j$). Nếu $x=0$ thì đối thủ đã tìm được $r_j=f^{-1}\bar r$, điều mà một bộ
+phân biệt cấy mẫu M-LWE của nó tại một $j$ được đoán sẽ kiểm tra đối chiếu với
+$t^{(j)}$; với $t^{(j)}$ đều, một phần mở bậc ba tồn tại với xác suất tối đa
+$3^{kN}q^{-(n+1)N}$. Chỉ riêng tính ràng buộc là không đủ ở đây: một đối thủ
+khôi phục được $r_j$ sẽ mở $t^{(j)}$ tới đúng thông điệp.
+
+\subsection{Che giấu tải trọng}
+\label{sec:sec-hiding}
+
+\begin{definition}[Tính không phân biệt được tải trọng]
+\label{def:hiding}
+Trong $\mathsf{IND}^b$, $\mathcal A$ có mọi oracle và nộp một lần
+$(\vid,p_0,p_1,N_s)$ với $|p_0|,|p_1|\le766$ byte; bên thách thức trả về
+$\mathcal O_{\mathsf{Emb}}(\vid,p_b,N_s)$. $\mathcal A$ không được truy vấn
+$\mathcal O_{\mathsf{Disc}}$ hoặc $\mathcal O_{\mathsf{Link}}$ trên cam kết
+thách thức. $\Adv^{\mathsf{ind}}=|\Pr[\mathsf{IND}^1=1]-\Pr[\mathsf{IND}^0=1]|$.
+\end{definition}
+
+\begin{theorem}[Che giấu]
+\label{thm:hiding}
+$\Adv^{\mathsf{ind}}\le2\,\epszk(Q_P+1,Q_H)+2\Adv^{\MLWE}$.
+\end{theorem}
+\noindent
+Video stego chỉ phụ thuộc vào $b$ thông qua $E$: $P$ và $D$ được cố định từ một
+placeholder trước khi chứng minh, và envelope có kích thước cố định, nên độ dài
+tải trọng cũng được che giấu. Mô phỏng chứng minh thách thức
+(Bổ đề~\ref{lem:sim}), rồi thay $t$ bằng một cặp đều: với
+$B_1'=[B_{1,2}'\,|\,B_{1,3}']$ và $r=(r_1,r_2,r_3)$,
+$(t_1-B_{1,2}'(t_2-m),\,t_2-m)=A r_3+(r_1,r_2)$ với
+$A=\bigl[\begin{smallmatrix}B_{1,3}'-B_{1,2}'b_2'\\ b_2'\end{smallmatrix}\bigr]$
+đều, một mẫu M-LWE hạng $\lambda$ với $n+1$ mẫu vành; ánh xạ là một song ánh với
+mỗi $m$ cố định. Khi đó thí nghiệm độc lập với $b$. Tính che giấu mang tính tính
+toán và là tính chất duy nhất dựa trên M-LWE; nó đúng cho tải trọng, chứ không
+cho sự kiện rằng một tải trọng tồn tại, vốn là một tính chất giấu tin được đánh
+giá bằng thực nghiệm.
+
+\subsection{Khả năng chống phát lại}
+\label{sec:sec-replay}
+
+\begin{definition}[Phát lại]
+\label{def:replay}
+Trong $\mathsf{RPL}$, $\mathcal A$ có mọi oracle đối với một bên kiểm chứng có
+kho phiên và thắng nếu (i) hai lời gọi $\mathcal O_{\mathsf{Ver}}$ chấp nhận với
+cùng $N_s$; hoặc (ii) một lời gọi chấp nhận với một $N_s$ không được phát hành
+cho $\mathsf{bind}(\mathsf{pins})$, hoặc đã hết hạn; hoặc (iii) một lời gọi chấp
+nhận $\vid^*$ có bộ ba $(x^*,t^*,\pi^*)\notin L$ và $\mathcal A$ đã truy vấn
+$\Hfs$ tại điểm $(\pid,x^*,t^*,w^*)$ của bên kiểm chứng trước khi $N_s^*$ được
+phát hành.
+\end{definition}
+
+\begin{theorem}[Khả năng chống phát lại]
+\label{thm:replay}
+$\Pr[\text{(i) hoặc (ii)}]\le\Adv^{\mathsf{cr}}_{\mathsf{SHA2}}+Q_I^22^{-257}$ và
+$\Pr[\text{(iii)}]\le Q_HQ_I2^{-256}$, với $Q_I$ phiên được phát hành.
+\end{theorem}
+\noindent
+(i) và (ii) suy ra từ ngữ nghĩa của kho: các hàng chỉ tồn tại cho các thách
+thức đã phát hành (khóa theo một digest SHA-256 của $N_s$), và việc tiêu thụ là
+một \texttt{UPDATE \dots\ WHERE consumed\_at IS NULL AND expires\_at>now} có
+điều kiện đơn nhất bên trong một giao dịch ghi, nên nhiều nhất một bên gọi quan
+sát được một hàng đã cập nhật (\texttt{zkp\_sessions.py:181--241}). Với (iii),
+$N_s^*$ là một chuỗi con của $x^*$, nên một truy vấn thực hiện trước đó dự đoán
+một giá trị 256 bit đều. Cùng với Định lý~\ref{thm:se}, một phiên được chấp nhận
+tương ứng với một bên đã biết một phần mở và đã tính chứng minh sau khi phiên
+được phát hành.
+
+\emph{Điều mà một bên kiểm chứng không trạng thái không thể đem lại.} Với một
+$N_s$ cố định (\texttt{expected\_session}), (i) thất bại: bất kỳ bản sao nào của
+một video được chấp nhận đều lại được chấp nhận, bởi bất kỳ ai và bao nhiêu lần
+tùy ý, vì một chứng minh không tương tác có thể chuyển nhượng. Nếu $N_s$ bị tái
+dùng qua nhiều lần kiểm chứng, (iii) cũng thất bại và chỉ còn lại ràng buộc
+video (Định lý~\ref{thm:se}). Không biến thể nào ngăn được việc tiếp chuyển
+(relay): chế độ in-band không ràng buộc $N_s$ vào một bên chứng minh, nên ai
+trình ra một video hợp lệ trước thì tiêu thụ phiên.
+
+\subsection{Tính xác thực chế độ đã đăng ký}
+\label{sec:sec-auth}
+
+\begin{definition}[Tính xác thực]
+\label{def:auth}
+Trong $\mathsf{AUTH}$, bên thách thức tạo các chứng chỉ trung thực
+$t_c^{(j)}=\Com(m_j;r_j)$, $j\le Q_C$, với $m_j$ do $\mathcal A$ chọn, và
+$\mathcal A$ có mọi oracle. $\mathcal A$ xuất ra $(\mathsf{Reg}^*,\vid^*,t^*)$
+và thắng nếu một bên kiểm chứng ghim $\mathit{pk}_I$ và $t^*$ chấp nhận $\vid^*$
+với các mục ghim từ $\mathsf{Reg}^*$, bộ ba $(x^*,t^*,\pi^*)\notin L$, và hoặc
+(a) $t^*\notin T_{\mathsf{reg}}$ (chưa bao giờ được bên phát hành đăng ký), hoặc
+(b) $t^*=t_c^{(j)}$ cho một $j$ trung thực chưa tiết lộ.
+\end{definition}
+
+\begin{theorem}[Tính xác thực]
+\label{thm:auth}
+\begin{multline*}
+\Adv^{\mathsf{auth}}\le\Adv^{\mathsf{euf\text{-}cma}}_{\mathsf{ML\text{-}DSA}}
++\Adv^{\mathsf{cr}}_{\mathsf{SHA2}}+\epszk(Q_P,Q_H)\\
++\Adv^{\MSIS}+Q_H2^{-256}\\
++\sqrt{Q_H\bigl(\Adv^{\mathsf{row}}_{Q_C}+Q_H2^{-256}+2^{-257}\bigr)}.
+\end{multline*}
+\end{theorem}
+\noindent
+Trường hợp (a) cho một chữ ký giả mạo ML-DSA trên các byte ký của sổ đăng ký
+hoặc, nếu $\mathsf{Reg}^*$ đã được ký, một va chạm SHA-256 giữa các đầu vào có
+độ dài cố định $B_1'\|b_2'\|t^*$ và $B_1'\|b_2'\|t'$ với một
+$t'\in T_{\mathsf{reg}}$ nào đó, vì mô tả khớp chứa digest đó. Trong trường hợp
+(b), Định lý~\ref{thm:se} áp dụng cho trò chơi được mô phỏng trích xuất một phần
+mở nới lỏng của một chứng chỉ trung thực, điều mà Bổ đề~\ref{lem:row} loại trừ.
+Định lý này nói về các chứng chỉ; sự liên kết tới một con người chỉ mạnh ngang
+với việc bên phát hành kiểm tra bên nắm giữ trước khi ký. Khi bên phát hành ràng
+buộc một định danh của bên nắm giữ, mô tả đã ký chứa một digest có tách miền của
+nó bên cạnh cam kết, nên quan hệ đã ghim của bên kiểm chứng nêu tên cả hai
+(Phụ lục~\ref{app:code-check}, mục~D2, đã sửa).
+
+\subsection{Liên kết}
+\label{sec:sec-linkage}
+
+\begin{definition}[Tính đúng đắn và tính che giấu của liên kết]
+\label{def:link}
+Trong $\mathsf{LNK\text{-}S}$, $\mathcal A$ xuất ra một ngữ cảnh, $t_a,t_b$, một
+$\pi_{\mathsf{eq}}$ được chấp nhận không do $\mathcal O_{\mathsf{Link}}$ xuất ra
+cho bộ ba đó, và các phần mở (trung thực hoặc nới lỏng) của $t_a$ và $t_b$ với
+các thông điệp khác nhau. Trong $\mathsf{LNK\text{-}H}^b$, $\mathcal A$ nộp
+$(p_0,p_1,\mathit{ctx})$ và nhận $t_a=\Com(p_b;r_a)$,
+$t_b=\Com(p_b;r_b)$ và $\pi_{\mathsf{eq}}$ cho $\mathit{ctx}$.
+\end{definition}
+
+\begin{theorem}[Liên kết]
+\label{thm:link}
+$\Adv^{\mathsf{lnk\text{-}s}}$ tuân theo cận của Định lý~\ref{thm:se} với
+$\varepsilon_{\mathsf{ext}}\le\Adv^{\MSIS}$, và
+$\Adv^{\mathsf{lnk\text{-}h}}\le2\,\epszk(Q_P+1,Q_H)+4\Adv^{\MLWE}$.
+\end{theorem}
+\noindent
+Hai bản ghi bị rẽ nhánh với một thông báo $(w_a,w_b,u)$ cho các phần mở nới lỏng
+$(\bar r_a,f)$, $(\bar r_b,f)$ với một $f$ \emph{chung} và
+$f(t_{2,a}-t_{2,b})=\langle b_2,\bar r_a-\bar r_b\rangle$, do đó
+$\bar m_a=\bar m_b$; hai phần mở của đối thủ khi đó mâu thuẫn với
+Định lý~\ref{thm:binding} cho $t_a$ hoặc cho $t_b$. Việc liên kết tới một chứng
+chỉ đã đăng ký còn xác thực thêm bên nắm giữ của nó, như trong
+Định lý~\ref{thm:auth}, bởi vì việc trích xuất cũng cho ra một phần mở nới lỏng
+của $t_c$. Tính che giấu dùng bộ mô phỏng cho $\Pi_{\mathsf{eq}}$ và hai bước
+lai M-LWE; sự bằng nhau của hai tải trọng được bộc lộ theo thiết kế.
+
+\subsection{Tính toàn vẹn của nội dung video}
+\label{sec:sec-integrity}
+
+$\Canon$ chia luồng bằng bộ phân đoạn đã ghim (\texttt{ffmpeg -c:v copy
+-f segment}, $F$ khung mỗi đoạn) và kết hợp các digest của từng đoạn với
+$F$ và các số đếm khung. Một đoạn mang các chunk envelope được băm qua một phép
+tuần tự hóa có gắn thẻ, phân định bằng độ dài: với mỗi đơn vị NAL là chỉ số,
+kiểu, \texttt{forbidden\_zero\_bit}, \texttt{nal\_ref\_idc} và kích thước mã
+khởi đầu (start-code); RBSP nguyên văn cho các đơn vị NAL không có vật mang; và,
+bên trong một đơn vị NAL IDR có vật mang, các bit RBSP giữa các khối vật mang
+cho tới bit dừng (stop bit), với mỗi khối vật mang được thay bằng vector hệ số
+của nó trong đó mỗi vật mang được chuẩn hóa (độ lớn làm tròn xuống số chẵn, giữ
+dấu). Các đoạn khác được băm từng byte.
+
+\begin{lemma}[Digest và envelope xác định những gì]
+\label{lem:canon}
+Phép tuần tự hóa giải mã được một cách duy nhất, nên $V$ bằng nhau kéo theo
+$\Canon$ bằng nhau ngoại trừ với xác suất $3\Adv^{\mathsf{cr}}_{\mathsf{SHA2}}$.
+Dưới quy tắc vật mang ổn định ($|\ell|\ge4$, một bit chẵn-lẻ), một mức vật mang
+là $\mathrm{sgn}(\ell)(2\lfloor|\ell|/2\rfloor+b)$, nên $(\Canon,P)$ và các bit
+vật mang xác định toàn bộ vector hệ số của mọi khối vật mang. Nếu chuỗi bit vật
+mang là mã hóa duy nhất của $E$ dưới hồ sơ đã ghim, thì $(\Canon,P,E)$ xác định:
+sự phân đoạn và các số đếm khung; mọi byte của các đoạn không có vật mang; mọi
+trường header NAL và bit RBSP bên ngoài các khối vật mang; và các vector hệ số
+của các khối vật mang.
+\end{lemma}
+
+\begin{theorem}[Tính toàn vẹn]
+\label{thm:integrity}
+Giả sử một lần nhúng trung thực tạo ra $\vid_h$ cho phiên $N_s$ với cam kết $t$
+(hoặc chứng chỉ $t_c$), và $\mathcal A$ xuất ra $\vid^*$ được chấp nhận cho
+$N_s$ với cùng cam kết (hoặc chứng chỉ), không tiết lộ. Khi đó
+$\Canon(\vid^*)=\Canon(\vid_h)$, $P^*=P_h$ và $E^*=E_h$, ngoại trừ với xác suất
+tối đa
+\begin{multline*}
+4\Adv^{\mathsf{cr}}_{\mathsf{SHA2}}+\epszk(Q_P,Q_H)+\Adv^{\MSIS}+Q_H2^{-256}\\
++\sqrt{Q_H\bigl(\Adv^{\mathsf{row}}_{Q_P}+Q_H2^{-256}+2^{-257}\bigr)}.
+\end{multline*}
+\end{theorem}
+\noindent
+Nếu $x^*\neq x_h$, bộ ba là mới và việc trích xuất cho ra một phần mở nới lỏng
+của một cam kết trung thực. Nếu $x^*=x_h$, giá trị băm vị trí và $V$ khớp nhau,
+và Bổ đề~\ref{lem:canon} được áp dụng; khi đó chứng minh chính là chứng minh
+trung thực, ngược lại trường hợp điểm-đã-lập-trình của Định lý~\ref{thm:se} cho
+một nghiệm M-SIS.
+
+\paragraph{Các giới hạn của khẳng định toàn vẹn}
+\begin{itemize}
+\item Chế độ in-band ràng buộc nội dung vào một \emph{cam kết}, chứ không vào
+  một con người: bất kỳ ai nắm một $N_s$ còn sống đều có thể nhúng lại bất kỳ
+  video đã chỉnh sửa nào với một cam kết mới của riêng nó, và nó sẽ được chấp
+  nhận.
+\item Các vật mang chỉ được bảo vệ như các bit envelope. Định lý~\ref{thm:integrity}
+  cần các bit vật mang là mã hóa duy nhất của $E$. Bên kiểm chứng chia lại chunk
+  của $E$ theo kích thước chunk đã ghim và từ chối trừ khi các mảnh trích xuất
+  được đúng là mã hóa đó; nếu không có phép kiểm này, một envelope một-chunk sẽ
+  để trống trường \texttt{chunk\_size} 16 bit của nó (mục~D1 trong
+  Phụ lục~\ref{app:code-check}, đã sửa).
+\item Không được ràng buộc: các byte không sống sót qua bộ phân đoạn đã ghim (dữ
+  liệu bộ chứa, các luồng khác, dữ liệu ngoài các đơn vị NAL); các bit căn lề
+  RBSP sau bit dừng trong các đơn vị NAL IDR có mang vật mang; các từ mã CAVLC
+  thay thế cho cùng một vector hệ số của một khối vật mang; tầng chống giả lập
+  (digest bao phủ RBSP); và phiên bản của bộ phân đoạn, vốn được chính sách
+  codec nêu tên nhưng không ghim.
+\item Không có khẳng định về tính đúng đắn codec: digest bao phủ cú pháp, không
+  bao phủ các điểm ảnh đã giải mã. Không có khẳng định về nguồn gốc: không gì
+  nói rằng một máy quay đã ghi $\vid_h$ hay rằng tải trọng là đúng sự thật.
+\end{itemize}
+
+\subsection{Các đối thủ lượng tử}
+\label{sec:sec-qrom}
+
+Mọi định lý ở trên đều là các phát biểu trong ROM cổ điển. Việc tua lại
+(Định lý~\ref{thm:se}) và việc lập trình thích nghi (Bổ đề~\ref{lem:sim}) không
+chuyển sang QROM như đã phát biểu. Barbosa và cộng sự~\cite{ref:barbosa} đưa ra
+các chứng minh QROM của bước CMA-to-NMA cho Fiat--Shamir with aborts, và Don và
+cộng sự~\cite{ref:dfms19} cùng Liu và Zhandry~\cite{ref:lz19} chỉ ra rằng phép
+biến đổi Fiat--Shamir bảo toàn tính đúng đắn (tri thức) của các $\Sigma$-protocol
+phù hợp trước các đối thủ lượng tử với tổn thất đa thức. Chúng tôi chưa kiểm
+chứng rằng các giả thiết của họ đúng cho bộ trích xuất nới lỏng và bên chứng
+minh có loại bỏ được dùng ở đây, nên chúng tôi không khẳng định định lý QROM
+nào. Cách diễn đạt của chúng tôi là ``hậu lượng tử một cách hợp lý'': các phép
+rút gọn nhắm tới M-SIS, M-LWE, ML-DSA và va chạm băm, không cái nào có một tấn
+công lượng tử hiệu quả đã biết ở các tham số này.

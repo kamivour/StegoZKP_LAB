@@ -1,0 +1,133 @@
+{
+  "host_note": "Windows 11, AMD Ryzen 5 5625U with Radeon Graphics; single-threaded; BDLOP is pure Python",
+  "host": {
+    "cpu": "AMD Ryzen 5 5625U with Radeon Graphics",
+    "system": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.13"
+  },
+  "bdlop_open_128": {
+    "proof_bytes": 8672,
+    "commitment_bytes": 7680,
+    "in_video_envelope_bytes": {
+      "registered": 8741,
+      "in_band": 16421
+    },
+    "timings_ms": {
+      "commit": {
+        "mean": 17.7,
+        "median": 17.6,
+        "p95": 18.44,
+        "max": 19.06
+      },
+      "prove": {
+        "mean": 147.47,
+        "median": 136.86,
+        "p95": 383.57,
+        "max": 438.97
+      },
+      "verify": {
+        "mean": 18.32,
+        "median": 18.06,
+        "p95": 18.84,
+        "max": 25.28
+      },
+      "equality_prove": {
+        "mean": 1450.0,
+        "median": 870.64,
+        "p95": 4659.48,
+        "max": 9904.57
+      },
+      "equality_verify": {
+        "mean": 38.13,
+        "median": 38.07,
+        "p95": 38.87,
+        "max": 39.53
+      }
+    },
+    "mean_attempts": {
+      "prove": 6.46,
+      "equality_prove": 33.7
+    }
+  },
+  "ml_dsa": {
+    "ml_dsa_44": {
+      "signature_bytes": 2420,
+      "public_key_bytes": 1312,
+      "keygen": {
+        "median_ms": 0.105,
+        "p95_ms": 0.21
+      },
+      "sign": {
+        "median_ms": 5.699,
+        "p95_ms": 6.026
+      },
+      "verify": {
+        "median_ms": 0.1,
+        "p95_ms": 0.106
+      }
+    },
+    "ml_dsa_65": {
+      "signature_bytes": 3309,
+      "public_key_bytes": 1952,
+      "keygen": {
+        "median_ms": 0.183,
+        "p95_ms": 0.19
+      },
+      "sign": {
+        "median_ms": 7.837,
+        "p95_ms": 8.075
+      },
+      "verify": {
+        "median_ms": 0.157,
+        "p95_ms": 0.198
+      }
+    }
+  },
+  "groth16_bn128": {
+    "skipped": "not measured by this driver (--groth16-runs 0)"
+  },
+  "isw21_recorded": {
+    "source": "repository run 2026-10-01, Ubuntu 24.04 container on an Intel i7-12700H host; docs/lattice_zk_backend_candidate_isw21_20261001.md at commit 07c02d9; not re-run here",
+    "proof_bytes": 21331,
+    "in_video_envelope_bytes": 23907,
+    "verifier_key_bytes": 2419872,
+    "setup_ms": 9026,
+    "prove_ms": 328,
+    "verify_ms": 0.6,
+    "peak_rss_mib": 470
+  },
+  "properties": {
+    "bdlop_open_128_registered": {
+      "post_quantum_assumption": "M-SIS / M-LWE",
+      "zero_knowledge": true,
+      "setup": "transparent (seeded key)",
+      "verifier": "public key material only",
+      "binds_video_statement_here": true,
+      "hides_payload": true
+    },
+    "groth16_bn128": {
+      "post_quantum_assumption": "none (pairings; broken by Shor)",
+      "zero_knowledge": true,
+      "setup": "circuit-specific trusted setup",
+      "verifier": "public",
+      "binds_video_statement_here": false,
+      "hides_payload": false
+    },
+    "ml_dsa_44": {
+      "post_quantum_assumption": "M-SIS / M-LWE (FIPS 204)",
+      "zero_knowledge": false,
+      "setup": "none",
+      "verifier": "public",
+      "binds_video_statement_here": "if the signed message includes it",
+      "hides_payload": false
+    },
+    "isw21": {
+      "post_quantum_assumption": "LWE; knowledge assumption broken by quantum oblivious sampling",
+      "zero_knowledge": "statistical, 2^-40",
+      "setup": "trusted, designated verifier",
+      "verifier": "designated (secret key)",
+      "binds_video_statement_here": "toy context only",
+      "hides_payload": true
+    }
+  }
+}

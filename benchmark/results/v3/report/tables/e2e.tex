@@ -1,0 +1,35 @@
+\begin{table}[t]
+\centering
+\caption{End-to-end embedding and video-only verification.}
+\label{tab:e2e}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lllllllllllll}
+\toprule
+Case & Mode & Envelope (B) & Carriers & Verified & Replay rej. & Tamper rej. & PSNR mod. (dB) & Worst (dB) & Frames mod. & SSIM & Embed (s) & Verify (s) \\
+\midrule
+city4cif\_q18\_reg & registered & 8741 & 70224 & yes & -- & -- & 46.47 & 42.03 & 100/600 & 0.99997 & 211 & 183 \\
+city4cif\_q22\_reg & registered & 8741 & 70520 & yes & yes & yes & 45.94 & 37.74 & 199/600 & 0.99994 & 515 & 248 \\
+city\_cif\_q22\_reg\_t1 & registered & 8741 & 70224 & yes & -- & -- & 43.40 & 39.43 & 100/300 & 0.99928 & 137 & 118 \\
+coastguard3000f\_q22\_inband\_link & in-band & 16421 & 135512 & yes & yes & yes & 44.81 & 34.56 & 1400/3000 & 0.99990 & 1049 & 500 \\
+coastguard3000f\_q22\_reg & registered & 8741 & 72000 & yes & -- & -- & 44.63 & 35.88 & 700/3000 & 0.99995 & 554 & 264 \\
+coastguard\_cif\_q22\_reg & registered & 8741 & 70816 & yes & yes & yes & 41.18 & 32.82 & 300/300 & 0.99952 & 430 & 217 \\
+coastguard\_cif\_q22\_reg\_t1 & registered & 8741 & 70224 & yes & -- & -- & 40.19 & 36.16 & 100/300 & 0.99855 & 140 & 123 \\
+coastguard\_cif\_q22\_reg\_t1\_spread & registered & 8741 & 70816 & yes & -- & -- & 44.75 & 38.70 & 300/300 & 0.99765 & 489 & 358 \\
+container\_cif\_q18\_inband & in-band & 16421 & 132256 & yes & yes & yes & 45.28 & 34.50 & 300/300 & 0.99978 & 253 & 110 \\
+container\_cif\_q18\_reg & registered & 8741 & 70520 & yes & yes & yes & 46.69 & 36.83 & 200/300 & 0.99988 & 166 & 75 \\
+container\_cif\_q22\_inband & in-band & 16421 & 132256 & yes & yes & yes & 39.38 & 31.32 & 300/300 & 0.99940 & 203 & 87 \\
+container\_cif\_q22\_reg & registered & 8741 & 70816 & yes & yes & yes & 44.09 & 33.69 & 300/300 & 0.99975 & 234 & 129 \\
+container\_cif\_q22\_reg\_t1 & registered & 8741 & 70224 & yes & yes & yes & 41.76 & 37.94 & 100/300 & 0.99835 & 131 & 106 \\
+container\_cif\_q22\_reg\_t1\_spread & registered & 8741 & 70816 & yes & -- & -- & 46.42 & 40.41 & 300/300 & 0.99821 & 387 & 278 \\
+container\_cif\_q22\_reg\_t1v2\_spread & registered & 8741 & 70816 & yes & -- & -- & 46.54 & 40.82 & 300/300 & 0.99821 & 386 & 278 \\
+crew4cif\_q18\_reg & registered & 8741 & 71112 & yes & -- & -- & 47.91 & 36.40 & 400/600 & 0.99988 & 788 & 380 \\
+deadline\_cif\_q22\_reg & registered & 8741 & 72000 & yes & yes & yes & 43.90 & 32.96 & 700/1000 & 0.99980 & 447 & 215 \\
+hall\_cif\_q22\_reg & registered & 8741 & 70816 & yes & yes & yes & 41.39 & 34.38 & 300/300 & 0.99903 & 179 & 81 \\
+hall\_cif\_q22\_reg\_t1\_spread & registered & 8741 & 70816 & yes & -- & -- & 46.62 & 40.36 & 300/300 & 0.99716 & 329 & 231 \\
+hall\_monitor\_cif\_q22\_reg\_t1 & registered & 8741 & 70224 & yes & -- & -- & 41.50 & 37.39 & 100/300 & 0.99756 & 96 & 78 \\
+harbour4cif\_q22\_inband & in-band & 16421 & 132256 & yes & yes & yes & 40.60 & 33.50 & 300/600 & 0.99985 & 768 & 363 \\
+harbour4cif\_q22\_reg & registered & 8741 & 70520 & yes & yes & yes & 42.20 & 34.82 & 200/600 & 0.99992 & 515 & 244 \\
+soccer4cif\_q22\_reg\_s2 & registered & 8741 & 70520 & yes & -- & -- & 44.01 & 36.53 & 200/600 & 0.99990 & 458 & 217 \\
+\bottomrule
+\end{tabular}}
+\end{table}

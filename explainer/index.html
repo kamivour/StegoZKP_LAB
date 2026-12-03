@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lattice Proofs in H.264</title>
+  <meta name="description" content="Interactive, beginner-level explanation of how VideoLevel hides a post-quantum lattice zero-knowledge proof inside an H.264 video and checks it from the video alone.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%232557d6'/%3E%3Crect x='3' y='3' width='4' height='4' fill='%23fff'/%3E%3Crect x='9' y='9' width='4' height='4' fill='%23ff6b54'/%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand" id="brand">Lattice proofs in H.264</div>
+      <div class="brand-sub" id="brand-sub">A post-quantum proof hidden in a video, step by step</div>
+      <nav class="nav" id="nav"></nav>
+      <div class="sidebar-tools">
+        <button class="btn" id="theme-btn" type="button" title="Switch light / dark">Theme</button>
+        <a class="btn" id="glossary-btn" href="#glossary" style="text-decoration:none">Glossary</a>
+        <a class="btn" id="report-btn" href="#report" style="text-decoration:none">Báo cáo</a>
+        <a class="btn" id="qa-btn" href="#ch-23" style="text-decoration:none">Hỏi đáp</a>
+        <button class="btn" id="lang-btn" type="button">English</button>
+      </div>
+      <p class="small muted" id="keys-hint" style="margin:14px 6px 0">Keys <span class="kbd">←</span> <span class="kbd">→</span> move between chapters.</p>
+    </aside>
+    <div class="main">
+      <div class="topbar">
+        <button class="btn menu-btn" id="menu-btn" type="button">☰</button>
+        <div class="where" id="where"></div>
+        <div class="progress" id="progress"></div>
+      </div>
+      <main class="chapter" id="chapter"><div class="loading">Đang tải…</div></main>
+    </div>
+  </div>
+  <noscript><p style="padding:2em">This page needs JavaScript and must be served over http:// (see explainer/README.md).</p></noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

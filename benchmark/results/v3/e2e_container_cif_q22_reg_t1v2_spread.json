@@ -1,0 +1,62 @@
+{
+  "blind_video_only_verification": true,
+  "carrier": "t1",
+  "carrier_contract": "t1-sign-video-only-v2",
+  "carrier_profile_id": "c6ebab511b9968862b68e0a4b5b5668dd5b5aebe247d255c58271a4d607f0846",
+  "carriers_used": 70816,
+  "chunk_bytes": 3800,
+  "codec_policy": "h264-baseline-cavlc/canonical-h264-carrier-normalized-sha256-v2/full-rbsp/tagged-raw-segments/segmentation=annexb-access-unit-exact-partition-v1",
+  "codec_policy_id": "80b3ee07de79d617ddc9b6d59955063f324f42ee35bc6c1d0066590069067b43",
+  "commitment_bytes_in_video": 0,
+  "credential_linkage": null,
+  "decoded_quality": {
+    "psnr_average_db": 48.298797,
+    "psnr_is_lossless": false,
+    "ssim_all": 0.998215
+  },
+  "envelope_bytes": 8741,
+  "expected_envelope_bytes": 8741,
+  "frame_quality": {
+    "frames": 300,
+    "frames_modified": 300,
+    "frames_modified_fraction": 1.0,
+    "luma_psnr_all_frames_db": 46.538,
+    "luma_psnr_modified_frames_db": 46.538,
+    "luma_psnr_worst_frame_db": 40.823
+  },
+  "frames_per_segment": 100,
+  "gop_policy": "all-intra",
+  "input_video": "container_cif_q22_g1.h264",
+  "input_video_sha256": "897f51c26a3d28d23386828a5c4a1e33c43d70cad3afb3c4bdddcb85ccfb95a5",
+  "mode": "registered-commitment",
+  "output_video_sha256": "22c64d16da9437d92fc3ba4e2315ed372abae023a7da5ab3920381adcc3d44b3",
+  "p_slice_tamper_reason": null,
+  "p_slice_tamper_rejected": null,
+  "parameter_id": "5544ab987c622c71fa3bad19e19b33fe1a68edd199cbecab1bbb3becbd47c593",
+  "parameter_set": "bdlop-open-128-v3",
+  "payload_absent_from_output": true,
+  "payload_range_bytes": null,
+  "proof_bytes": 8672,
+  "protocol": "bdlop-open-v1 in-band H.264 CAVLC",
+  "replay_rejected": null,
+  "security_status": "research prototype; self-implemented published protocol; unaudited",
+  "segments_used": 3,
+  "slice_nal_comparison": {
+    "idr_slices": 300,
+    "idr_slices_changed": 300,
+    "nal_count_matches": true,
+    "nal_units": 901,
+    "non_idr_slices": 0,
+    "non_idr_slices_identical": 0,
+    "other_nal_units_changed": 0
+  },
+  "statement_id": "810b56247e000750bd2cc19d1627082d30f9ac37a2ea86e88c726285bfbeb35d",
+  "tamper_reason": "not run (--skip-security-checks)",
+  "tamper_rejected": null,
+  "timings_s": {
+    "embed_s": 385.743,
+    "verify_s": 278.328
+  },
+  "trailing_rbsp_zero_tamper": null,
+  "verify_reason": "ok"
+}

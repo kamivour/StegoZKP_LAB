@@ -1,0 +1,430 @@
+{
+  "parameter_set": "bdlop-open-128-v3",
+  "parameter_id": "5544ab987c622c71fa3bad19e19b33fe1a68edd199cbecab1bbb3becbd47c593",
+  "fixture": "data/external/trust_corpus/mdn_friday_cif_q22_g1_30f.h264",
+  "fixture_sha256": "0d003128aef1beffcfcfd0e1d5a93c47a95355b8e4da2a3496e409672f6abf40",
+  "transplant_target": "data/external/trust_corpus/mdn_flower_cif_q22_g1_30f.h264",
+  "carrier": "t1",
+  "frames_per_segment": 10,
+  "chunk_bytes": 3000,
+  "codec_policy": "h264-baseline-cavlc/canonical-h264-carrier-normalized-sha256-v2/full-rbsp/tagged-raw-segments/segmentation=annexb-access-unit-exact-partition-v1",
+  "envelope_bytes": 8741,
+  "carriers_used": 70816,
+  "embed_seconds": 49.98,
+  "seed": 20261119,
+  "python": "3.12.13",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "summary": {
+    "attacks": 45,
+    "passed": 45,
+    "failed": [],
+    "bit_flips_rejected": "27/27"
+  },
+  "results": [
+    {
+      "attack": "honest_stateless",
+      "group": "control",
+      "expected": "accepted",
+      "outcome": "accepted",
+      "passed": true,
+      "detail": "ok",
+      "seconds": 26.64
+    },
+    {
+      "attack": "honest_session_store",
+      "group": "control",
+      "expected": "accepted",
+      "outcome": "accepted",
+      "passed": true,
+      "detail": "ok",
+      "seconds": 27.51
+    },
+    {
+      "attack": "replay_same_session",
+      "group": "session",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "proof, statement binding, or session challenge rejected",
+      "seconds": 27.58
+    },
+    {
+      "attack": "session_never_issued_by_this_verifier",
+      "group": "session",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "proof, statement binding, or session challenge rejected",
+      "seconds": 27.04
+    },
+    {
+      "attack": "different_expected_challenge",
+      "group": "session",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "proof, statement binding, or session challenge rejected",
+      "seconds": 29.84
+    },
+    {
+      "attack": "wrong_sync_key",
+      "group": "keys",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "extraction or envelope rejected: ValueError: blind payload magic mismatch",
+      "seconds": 6.59
+    },
+    {
+      "attack": "registry_signed_by_attacker_key",
+      "group": "keys",
+      "expected": "ValueError",
+      "outcome": "ValueError",
+      "passed": true,
+      "detail": "relation registry signature did not verify against the issuer key",
+      "seconds": 0.0
+    },
+    {
+      "attack": "downgrade_to_toy_parameters",
+      "group": "keys",
+      "expected": "ValueError",
+      "outcome": "ValueError",
+      "passed": true,
+      "detail": "parameter set 'bdlop-open-toy-v1' is below production strength (challenge space is below 2^256); verifiers refuse it unless allow_toy_parameters=True",
+      "seconds": 0.0
+    },
+    {
+      "attack": "unregistered_holder_own_proof",
+      "group": "credential",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "proof, statement binding, or session challenge rejected",
+      "seconds": 28.46
+    },
+    {
+      "attack": "registered_key_without_its_opening",
+      "group": "credential",
+      "expected": "ValueError",
+      "outcome": "ValueError",
+      "passed": true,
+      "detail": "randomness does not open the commitment",
+      "seconds": 21.32
+    },
+    {
+      "attack": "envelope_moved_to_other_video",
+      "group": "binding",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "proof, statement binding, or session challenge rejected",
+      "seconds": 31.83
+    },
+    {
+      "attack": "cover_without_envelope",
+      "group": "binding",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "extraction or envelope rejected: ValueError: blind payload magic mismatch",
+      "seconds": 5.96
+    },
+    {
+      "attack": "reencode_same_qp",
+      "group": "edit",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "extraction or envelope rejected: ValueError: blind payload magic mismatch",
+      "seconds": 6.24
+    },
+    {
+      "attack": "truncate_last_5_percent",
+      "group": "edit",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "extraction or envelope rejected: RuntimeError: Refusing to use untrusted CAVLC parse offsets for embedding. The local parser required heuristic recovery, so its macroblock-to-bit offsets are not authoritative; this does not imply that the input H.264 stream is invalid. NAL index 26; integrity issues",
+      "seconds": 22.74
+    },
+    {
+      "attack": "drop_last_frame",
+      "group": "edit",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "extraction or envelope rejected: ValueError: H.264 segment 2: parameter sets change within a transport segment",
+      "seconds": 0.42
+    },
+    {
+      "attack": "drop_first_frame",
+      "group": "edit",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "extraction or envelope rejected: ValueError: blind payload magic mismatch",
+      "seconds": 7.42
+    },
+    {
+      "attack": "duplicate_middle_frame",
+      "group": "edit",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "extraction or envelope rejected: ValueError: blind payload magic mismatch",
+      "seconds": 17.98
+    },
+    {
+      "attack": "append_frame_from_other_video",
+      "group": "edit",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "extraction or envelope rejected: ValueError: could not determine decoded frame count for C:\\Users\\poodlenoodle\\AppData\\Local\\Temp\\zkstego-extract-_817m5d5\\segment_00003.h264",
+      "seconds": 0.63
+    },
+    {
+      "attack": "bit_flip_at_byte_10844",
+      "group": "bit-flip",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "proof, statement binding, or session challenge rejected",
+      "seconds": 35.59
+    },
+    {
+      "attack": "bit_flip_at_byte_14392",
+      "group": "bit-flip",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "extraction or envelope rejected: RuntimeError: Refusing to use untrusted CAVLC parse offsets for embedding. The local parser required heuristic recovery, so its macroblock-to-bit offsets are not authoritative; this does not imply that the input H.264 stream is invalid. NAL index 6; integrity issues:",
+      "seconds": 3.15
+    },
+    {
+      "attack": "bit_flip_at_byte_26373",
+      "group": "bit-flip",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "proof, statement binding, or session challenge rejected",
+      "seconds": 30.16
+    },
+    {
+      "attack": "bit_flip_at_byte_28917",
+      "group": "bit-flip",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "proof, statement binding, or session challenge rejected",
+      "seconds": 31.41
+    },
+    {
+      "attack": "bit_flip_at_byte_95561",
+      "group": "bit-flip",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "extraction or envelope rejected: RuntimeError: Refusing to use untrusted CAVLC parse offsets for embedding. The local parser required heuristic recovery, so its macroblock-to-bit offsets are not authoritative; this does not imply that the input H.264 stream is invalid. NAL index 27; integrity issues",
+      "seconds": 4.2
+    },
+    {
+      "attack": "bit_flip_at_byte_113584",
+      "group": "bit-flip",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "extraction or envelope rejected: RuntimeError: Refusing to use untrusted CAVLC parse offsets for embedding. The local parser required heuristic recovery, so its macroblock-to-bit offsets are not authoritative; this does not imply that the input H.264 stream is invalid. NAL index 2; integrity issues:",
+      "seconds": 14.56
+    },
+    {
+      "attack": "bit_flip_at_byte_113633",
+      "group": "bit-flip",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "extraction or envelope rejected: RuntimeError: Refusing to use untrusted CAVLC parse offsets for embedding. The local parser required heuristic recovery, so its macroblock-to-bit offsets are not authoritative; this does not imply that the input H.264 stream is invalid. NAL index 2; integrity issues:",
+      "seconds": 14.56
+    },
+    {
+      "attack": "bit_flip_at_byte_133139",
+      "group": "bit-flip",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "extraction or envelope rejected: RuntimeError: Refusing to use untrusted CAVLC parse offsets for embedding. The local parser required heuristic recovery, so its macroblock-to-bit offsets are not authoritative; this does not imply that the input H.264 stream is invalid. NAL index 8; integrity issues:",
+      "seconds": 15.15
+    },
+    {
+      "attack": "bit_flip_at_byte_144082",
+      "group": "bit-flip",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "extraction or envelope rejected: RuntimeError: Refusing to use untrusted CAVLC parse offsets for embedding. The local parser required heuristic recovery, so its macroblock-to-bit offsets are not authoritative; this does not imply that the input H.264 stream is invalid. NAL index 11; integrity issues",
+      "seconds": 17.06
+    },
+    {
+      "attack": "bit_flip_at_byte_148372",
+      "group": "bit-flip",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "proof, statement binding, or session challenge rejected",
+      "seconds": 36.76
+    },
+    {
+      "attack": "bit_flip_at_byte_157062",
+      "group": "bit-flip",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "proof, statement binding, or session challenge rejected",
+      "seconds": 33.97
+    },
+    {
+      "attack": "bit_flip_at_byte_173206",
+      "group": "bit-flip",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "extraction or envelope rejected: RuntimeError: Refusing to use untrusted CAVLC parse offsets for embedding. The local parser required heuristic recovery, so its macroblock-to-bit offsets are not authoritative; this does not imply that the input H.264 stream is invalid. NAL index 17; integrity issues",
+      "seconds": 15.31
+    },
+    {
+      "attack": "bit_flip_at_byte_189779",
+      "group": "bit-flip",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "extraction or envelope rejected: RuntimeError: Refusing to use untrusted CAVLC parse offsets for embedding. The local parser required heuristic recovery, so its macroblock-to-bit offsets are not authoritative; this does not imply that the input H.264 stream is invalid. NAL index 23; integrity issues",
+      "seconds": 13.67
+    },
+    {
+      "attack": "bit_flip_at_byte_232589",
+      "group": "bit-flip",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "proof, statement binding, or session challenge rejected",
+      "seconds": 30.37
+    },
+    {
+      "attack": "bit_flip_at_byte_252175",
+      "group": "bit-flip",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "proof, statement binding, or session challenge rejected",
+      "seconds": 34.41
+    },
+    {
+      "attack": "bit_flip_at_byte_255090",
+      "group": "bit-flip",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "extraction or envelope rejected: RuntimeError: Refusing to use untrusted CAVLC parse offsets for embedding. The local parser required heuristic recovery, so its macroblock-to-bit offsets are not authoritative; this does not imply that the input H.264 stream is invalid. NAL index 11; integrity issues",
+      "seconds": 21.6
+    },
+    {
+      "attack": "bit_flip_at_byte_265940",
+      "group": "bit-flip",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "proof, statement binding, or session challenge rejected",
+      "seconds": 31.39
+    },
+    {
+      "attack": "bit_flip_at_byte_270785",
+      "group": "bit-flip",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "proof, statement binding, or session challenge rejected",
+      "seconds": 31.13
+    },
+    {
+      "attack": "bit_flip_at_byte_289279",
+      "group": "bit-flip",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "extraction or envelope rejected: RuntimeError: Refusing to use untrusted CAVLC parse offsets for embedding. The local parser required heuristic recovery, so its macroblock-to-bit offsets are not authoritative; this does not imply that the input H.264 stream is invalid. NAL index 20; integrity issues",
+      "seconds": 26.38
+    },
+    {
+      "attack": "bit_flip_at_byte_294317",
+      "group": "bit-flip",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "extraction or envelope rejected: RuntimeError: Refusing to use untrusted CAVLC parse offsets for embedding. The local parser required heuristic recovery, so its macroblock-to-bit offsets are not authoritative; this does not imply that the input H.264 stream is invalid. NAL index 20; integrity issues",
+      "seconds": 25.63
+    },
+    {
+      "attack": "bit_flip_at_byte_296588",
+      "group": "bit-flip",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "extraction or envelope rejected: RuntimeError: Refusing to use untrusted CAVLC parse offsets for embedding. The local parser required heuristic recovery, so its macroblock-to-bit offsets are not authoritative; this does not imply that the input H.264 stream is invalid. NAL index 23; integrity issues",
+      "seconds": 25.88
+    },
+    {
+      "attack": "bit_flip_at_byte_317902",
+      "group": "bit-flip",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "extraction or envelope rejected: RuntimeError: Refusing to use untrusted CAVLC parse offsets for embedding. The local parser required heuristic recovery, so its macroblock-to-bit offsets are not authoritative; this does not imply that the input H.264 stream is invalid. NAL index 29; integrity issues",
+      "seconds": 26.61
+    },
+    {
+      "attack": "bit_flip_at_byte_318894",
+      "group": "bit-flip",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "extraction or envelope rejected: RuntimeError: Refusing to use untrusted CAVLC parse offsets for embedding. The local parser required heuristic recovery, so its macroblock-to-bit offsets are not authoritative; this does not imply that the input H.264 stream is invalid. NAL index 29; integrity issues",
+      "seconds": 30.07
+    },
+    {
+      "attack": "bit_flip_at_byte_319934",
+      "group": "bit-flip",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "extraction or envelope rejected: RuntimeError: Refusing to use untrusted CAVLC parse offsets for embedding. The local parser required heuristic recovery, so its macroblock-to-bit offsets are not authoritative; this does not imply that the input H.264 stream is invalid. NAL index 29; integrity issues",
+      "seconds": 27.78
+    },
+    {
+      "attack": "bit_flip_at_byte_613",
+      "group": "bit-flip",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "extraction or envelope rejected: RuntimeError: Refusing to use untrusted CAVLC parse offsets for embedding. The local parser required heuristic recovery, so its macroblock-to-bit offsets are not authoritative; this does not imply that the input H.264 stream is invalid. NAL index 3; integrity issues:",
+      "seconds": 3.4
+    },
+    {
+      "attack": "bit_flip_at_byte_328704",
+      "group": "bit-flip",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "proof, statement binding, or session challenge rejected",
+      "seconds": 29.74
+    },
+    {
+      "attack": "bit_flip_at_byte_164352",
+      "group": "bit-flip",
+      "expected": "rejected",
+      "outcome": "rejected",
+      "passed": true,
+      "detail": "proof, statement binding, or session challenge rejected",
+      "seconds": 31.95
+    }
+  ]
+}

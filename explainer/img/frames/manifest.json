@@ -1,0 +1,45 @@
+{
+  "description": "worst-PSNR frame of each case: cover, stego and |stego - cover| luma times gain",
+  "gain": 20,
+  "items": [
+    {
+      "case": "container_cif_q22_reg",
+      "frame": 38,
+      "resolution": "352x288",
+      "psnr_db": 33.687,
+      "frames_changed": 300,
+      "frames": 300,
+      "max_abs_luma_diff": 22,
+      "cover": "img/frames/container_cif_q22_reg_cover.png",
+      "stego": "img/frames/container_cif_q22_reg_stego.png",
+      "diff": "img/frames/container_cif_q22_reg_diff.png",
+      "input_video_sha256": "897f51c26a3d28d23386828a5c4a1e33c43d70cad3afb3c4bdddcb85ccfb95a5"
+    },
+    {
+      "case": "coastguard_cif_q22_reg_t1",
+      "frame": 63,
+      "resolution": "352x288",
+      "psnr_db": 36.154,
+      "frames_changed": 100,
+      "frames": 300,
+      "max_abs_luma_diff": 28,
+      "cover": "img/frames/coastguard_cif_q22_reg_t1_cover.png",
+      "stego": "img/frames/coastguard_cif_q22_reg_t1_stego.png",
+      "diff": "img/frames/coastguard_cif_q22_reg_t1_diff.png",
+      "input_video_sha256": "9745d20964bda7d938ce0f5ccd4adda5c08ebe57a5a6b89ad6ac17ffe7a1b2ec"
+    },
+    {
+      "case": "harbour4cif_q22_reg",
+      "frame": 36,
+      "resolution": "704x576",
+      "psnr_db": 34.824,
+      "frames_changed": 200,
+      "frames": 600,
+      "max_abs_luma_diff": 13,
+      "cover": "img/frames/harbour4cif_q22_reg_cover.png",
+      "stego": "img/frames/harbour4cif_q22_reg_stego.png",
+      "diff": "img/frames/harbour4cif_q22_reg_diff.png",
+      "input_video_sha256": "89cb21e912cac144e5d8236eef4d75ea4984847023e362662e5e50a246953faf"
+    }
+  ]
+}

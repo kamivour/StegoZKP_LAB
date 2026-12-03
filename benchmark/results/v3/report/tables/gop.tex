@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{GOP $>1$ streams: carriers in IDR slices only, P slices bound byte for byte (CIF, QP\,22, registered). The 413-byte rows use the toy parameter set to fit short clips; the larger rows use the production set on looped sources.}
+\label{tab:gop}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llllllllllll}
+\toprule
+Clip & GOP & Frames & Envelope (B) & kbit/100 fr. & P-slice tamper rej. & Frames mod. & PSNR all (dB) & PSNR mod. (dB) & Worst (dB) & Embed (s) & Verify (s) \\
+\midrule
+coastguard & 1 & 300 & 413 & 31.4 & -- & 100 & 54.84 & 50.07 & 39.13 & 41 & 36 \\
+coastguard & 8 & 300 & 413 & 4.6 & yes & 152 & 43.86 & 40.91 & 36.76 & 10 & 8 \\
+container & 1 & 200 & 413 & 50.8 & -- & 100 & 64.00 & 60.99 & 56.37 & 31 & 28 \\
+container & 8 & 200 & 413 & 6.4 & yes & 104 & 44.93 & 42.09 & 37.52 & 6 & 4 \\
+container & 25 & 200 & 413 & 2.0 & yes & 200 & 41.24 & 41.24 & 36.44 & 7 & 3 \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,16 @@
+{
+  "schema": "trust-corpus-validation-v1",
+  "manifest_commitment": "f20af8fae2561e16f9d9d70c0498407cada179b7f2a8e7e4b13459544e1ff0f9",
+  "schema_valid": true,
+  "external_public_dataset": true,
+  "local_registered_count": 22,
+  "local_existing_count": 22,
+  "external_entry_count": 2,
+  "external_file_count": 2,
+  "external_existing_count": 2,
+  "external_hash_match_count": 2,
+  "promotion_ready": true,
+  "promotion_blockers": [],
+  "errors": [],
+  "warnings": []
+}

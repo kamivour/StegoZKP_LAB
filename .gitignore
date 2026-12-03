@@ -1,0 +1,109 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+!explainer/js/lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+data/encoded/*.h264
+data/output/*.h264
+data/raw/*.h264
+data/raw/*.y4m
+data/external/trust_corpus/*
+!data/external/trust_corpus/
+!data/external/trust_corpus/*.h264
+!data/external/trust_corpus/*.json
+*.zkey
+*.ptau
+*.r1cs
+legacy/circuits/build/payload_verify_js/
+node_modules/
+
+# Logs and LaTeX build output
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
+*.log
+
+# Test outputs
+*.json
+!legacy/circuits/package.json
+!legacy/circuits/build/verification_key.json
+!benchmark/results/sec*.json
+!benchmark/results/trust_corpus_validation.json
+!benchmark/legacy/trust_corpus_manifest.json
+!legacy/lazer/LAZER.lock.json
+!legacy/lazer/LAZER_TOOLKIT_CANDIDATE.lock.json
+!src/runtest/legacy/demo_embed_verify.py
+!src/runtest/**/test_*.py
+data/external/trust_corpus/*.mp4
+!data/external/trust_corpus/*_source.json
+
+# Temporary files
+*.tmp
+*.bak
+.venv*/
+.cache/
+.pytest_cache/
+
+benchmark_*/
+
+# Benchmark cache artifacts
+benchmark/results/_idr_cache_*.pkl
+benchmark/results/_proof_payload_cache.bin
+
+# Local presentation scratch (not project source or final deliverables)
+.build-presentation/
+.chart-data-*/
+
+# Debug & scratch scripts
+debug_*.py
+tmp*.py
+check_*.py
+*_output.txt
+tmpclaude-*/
+tmpclaude-*-cwd
+
+# Local build trees and generated demo/E2E outputs
+legacy/native/*-build/
+demo/runs/
+demo/native_walkthrough/runs/
+tmp/

@@ -1,0 +1,62 @@
+{
+  "schema": "latticezk-groth16-rerun-v1",
+  "created_utc": "2026-11-19T23:28:10+00:00",
+  "source": "earlier project StegoZKP_Video/VideoLevel, benchmark/zkp_benchmark_new.run_zkp_benchmark",
+  "statement": "Same camera_video R1CS and witness: a camera registered in a depth-16 Poseidon Merkle tree (root public) vouches for a 256-bit binding of video digest and message (two public 128-bit inputs); the camera secret and its leaf stay private.",
+  "circuit_constraints": 8737,
+  "public_inputs": 3,
+  "host": {
+    "cpu": "AMD Ryzen 5 5625U with Radeon Graphics",
+    "logical_cores": 12,
+    "system": "Windows-11-10.0.26200-SP0",
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "gpu_used": false,
+    "node": "v24.15.0",
+    "snarkjs": "0.7.6"
+  },
+  "groth16": {
+    "trials": 10,
+    "witness_ms_median": 97.9,
+    "prove_ms_median": 766.8,
+    "prove_ms_p95": 797.0,
+    "verify_ms_median": 392.5,
+    "verify_ms_p95": 417.6,
+    "prove_cpu_seconds_median": 3.38,
+    "cpu_utilisation": 4.46,
+    "prove_peak_rss_mib": 664.4,
+    "verify_peak_rss_mib": 286.6,
+    "compact_proof_bytes": 129,
+    "proof_json_bytes": 804,
+    "all_valid": true,
+    "all_tamper_rejected": true,
+    "trusted_setup": "Hermez public Phase 1 + local multi-contribution Phase 2 + beacon (src/zk_setup.py; demo)",
+    "zkey_bytes": 4220791
+  },
+  "plonk": {
+    "trials": 3,
+    "witness_ms_median": 97.0,
+    "prove_ms_median": 6928.9,
+    "prove_ms_p95": 7017.6,
+    "verify_ms_median": 395.0,
+    "verify_ms_p95": 399.4,
+    "prove_cpu_seconds_median": 13.77,
+    "cpu_utilisation": 2.0,
+    "prove_peak_rss_mib": 912.1,
+    "verify_peak_rss_mib": 283.3,
+    "compact_proof_bytes": null,
+    "proof_json_bytes": 2254,
+    "all_valid": true,
+    "all_tamper_rejected": true,
+    "trusted_setup": "universal Powers-of-Tau transcript plus circuit-specific PLONK setup",
+    "zkey_bytes": 30102212,
+    "setup_ms": 1638.9
+  },
+  "methodology": "Measured actual Node/snarkjs witness/prove/verify commands; PLONK uses a locally generated, adequately sized Powers-of-Tau transcript and setup time is reported separately. Wall times include Node process startup. Peak process RSS sampled every 10ms and may undercount short peaks. No literature-only estimates.",
+  "limitations": [
+    "Only Groth16 and PLONK are implemented for this exact R1CS in this run; no STARK/Halo2/Bulletproof timings are invented.",
+    "The proof shows registry membership and the binding; the binding covers the masked video digest and the message (src/video_binding.py).",
+    "The Groth16 Phase 2 ran on one machine (demo ceremony); a deployment needs independent contributors.",
+    "Groth16 compact 129-byte proof serialization is project-specific; raw JSON bytes are also reported for transport context."
+  ],
+  "raw_run_id": "20261119T232727Z_f670b9"
+}

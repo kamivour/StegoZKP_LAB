@@ -1,0 +1,39 @@
+{
+  "frames_analysed": 100,
+  "trailing_one_signs": {
+    "cover_count": 912847,
+    "stego_count": 912847,
+    "cover_positive_fraction": 0.483726,
+    "stego_positive_fraction": 0.485029,
+    "two_sample_chi_square": 6.2013,
+    "p_value": 0.01276531407766146
+  },
+  "per_scan_position_signs": {
+    "chi_square": 55.355,
+    "p_value": 3.108872487868584e-06
+  },
+  "pairs_of_values_attack": {
+    "cover": {
+      "chi_square": 6618.9165,
+      "pairs": 30,
+      "embedding_probability": 0.0
+    },
+    "stego": {
+      "chi_square": 6618.9165,
+      "pairs": 30,
+      "embedding_probability": 0.0
+    }
+  },
+  "magnitude_histogram": {
+    "identical": true,
+    "chi_square": 0.0,
+    "p_value": 1.0
+  },
+  "pixel_reference_detectors": {
+    "spa_cover": 0.250327,
+    "spa_stego": 0.254569,
+    "rs_delta_cover": 0.0,
+    "rs_delta_stego": 0.0
+  },
+  "note": "two-sample tests compare against the exact cover; p < 0.05 means detectable"
+}

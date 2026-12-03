@@ -1,0 +1,70 @@
+{
+  "blind_video_only_verification": true,
+  "carrier": "magnitude",
+  "carrier_contract": "stable-carriers-video-only-v1",
+  "carrier_profile_id": "26ec7b00bd427de29eec8a0b5919055a1f7cfe974252864a4b25e0d70081953c",
+  "carriers_used": 132256,
+  "chunk_bytes": 7200,
+  "codec_policy": "h264-baseline-cavlc/canonical-h264-carrier-normalized-sha256-v2/full-rbsp/tagged-raw-segments/segmentation=annexb-access-unit-exact-partition-v1",
+  "codec_policy_id": "80b3ee07de79d617ddc9b6d59955063f324f42ee35bc6c1d0066590069067b43",
+  "commitment_bytes_in_video": 7680,
+  "credential_linkage": {
+    "disclose_s": 0.227,
+    "disclosure_bytes": 17414,
+    "disclosure_verifies": true,
+    "linked_to_credential": true,
+    "other_credential_rejected": true,
+    "proof_bytes": 17312,
+    "prove_s": 1.162
+  },
+  "decoded_quality": {
+    "psnr_average_db": 47.036454,
+    "psnr_is_lossless": false,
+    "ssim_all": 0.999777
+  },
+  "envelope_bytes": 16421,
+  "expected_envelope_bytes": 16421,
+  "frame_quality": {
+    "frames": 300,
+    "frames_modified": 300,
+    "frames_modified_fraction": 1.0,
+    "luma_psnr_all_frames_db": 45.276,
+    "luma_psnr_modified_frames_db": 45.276,
+    "luma_psnr_worst_frame_db": 34.498
+  },
+  "frames_per_segment": 100,
+  "gop_policy": "all-intra",
+  "input_video": "container_cif_q18_g1.h264",
+  "input_video_sha256": "30f025603f59243e4c9ddfe9623afa17778e139cae6eb6cd286739d195ea2c3f",
+  "mode": "in-band-commitment",
+  "output_video_sha256": "43d2d7323219fd67fe4e787b7292e6d25302b4338bc7711d025b42d21dbd6695",
+  "p_slice_tamper_reason": null,
+  "p_slice_tamper_rejected": null,
+  "parameter_id": "5544ab987c622c71fa3bad19e19b33fe1a68edd199cbecab1bbb3becbd47c593",
+  "parameter_set": "bdlop-open-128-v3",
+  "payload_absent_from_output": true,
+  "payload_range_bytes": null,
+  "proof_bytes": 8672,
+  "protocol": "bdlop-open-v1 in-band H.264 CAVLC",
+  "replay_rejected": true,
+  "security_status": "research prototype; self-implemented published protocol; unaudited",
+  "segments_used": 3,
+  "slice_nal_comparison": {
+    "idr_slices": 300,
+    "idr_slices_changed": 300,
+    "nal_count_matches": true,
+    "nal_units": 901,
+    "non_idr_slices": 0,
+    "non_idr_slices_identical": 0,
+    "other_nal_units_changed": 0
+  },
+  "statement_id": "eaecc9d7da05c4c75a60cfc4a55b2ea54be88ec1db1be45e10be5d3e4631f1d0",
+  "tamper_reason": "proof, statement binding, or session challenge rejected",
+  "tamper_rejected": true,
+  "timings_s": {
+    "embed_s": 252.631,
+    "verify_s": 110.175
+  },
+  "trailing_rbsp_zero_tamper": null,
+  "verify_reason": "ok"
+}

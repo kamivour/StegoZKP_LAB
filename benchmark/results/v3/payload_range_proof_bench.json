@@ -1,0 +1,134 @@
+{
+  "parameter_set": "bdlop-payload-range-128-v2",
+  "parameter_id": "be31fc9fa76f52ea1434dce2b7929da343693e5611fab03f7934bc957230cdb6",
+  "base_parameter_set": "bdlop-open-128-v3",
+  "runs": 10,
+  "host": {
+    "machine": "AMD64",
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "python": "3.12.13",
+    "system": "Windows-11-10.0.26200-SP0"
+  },
+  "repetitions": {
+    "lift": 5,
+    "check": 5
+  },
+  "max_payload_bytes": 128,
+  "statement": "commitment C hides codec.encode_payload(p) for some p of the public length L",
+  "soundness": {
+    "round_errors_log2": {
+      "lift": -150.0,
+      "check": -150.0,
+      "combine": -3840.0,
+      "challenge": -256.01
+    },
+    "soundness_bits": 149.0
+  },
+  "measured": [
+    {
+      "payload_bytes": 32,
+      "binary_polys": 1,
+      "aux_slots": 12,
+      "aux_width": 26,
+      "aux_mlwe_ring_samples": 19,
+      "proof_bytes": 46670,
+      "proof_parts": {
+        "aux_commitment_d0": 7680,
+        "aux_commitment_d1": 9600,
+        "masks_h": 4782,
+        "garbage_t_G": 960,
+        "challenge_seed": 32,
+        "responses_z_z_aux": 23616
+      },
+      "timings_ms": {
+        "prove": {
+          "median": 2151.94,
+          "mean": 2813.23,
+          "min": 302.08,
+          "p90": 9785.47,
+          "max": 9785.47
+        },
+        "verify": {
+          "median": 63.62,
+          "mean": 64.67,
+          "min": 62.08,
+          "p90": 68.84,
+          "max": 68.84
+        }
+      },
+      "attempts": {
+        "mean": 93.0,
+        "median": 71.0,
+        "max": 326,
+        "expected": 127.21,
+        "acceptance_probability": 0.00786,
+        "abort_cap": 131072,
+        "abort_probability_log2": -1492.4
+      }
+    },
+    {
+      "payload_bytes": 64,
+      "binary_polys": 2,
+      "aux_slots": 18,
+      "aux_width": 32,
+      "aux_mlwe_ring_samples": 25,
+      "proof_bytes": 55886,
+      "proof_parts": {
+        "aux_commitment_d0": 8640,
+        "aux_commitment_d1": 14400,
+        "masks_h": 4782,
+        "garbage_t_G": 960,
+        "challenge_seed": 32,
+        "responses_z_z_aux": 27072
+      },
+      "timings_ms": {
+        "prove": {
+          "median": 3904.5,
+          "mean": 6287.23,
+          "min": 236.02,
+          "p90": 23263.59,
+          "max": 23263.59
+        },
+        "verify": {
+          "median": 83.79,
+          "mean": 84.56,
+          "min": 83.17,
+          "p90": 86.91,
+          "max": 86.91
+        }
+      },
+      "attempts": {
+        "mean": 170.7,
+        "median": 104.5,
+        "max": 640,
+        "expected": 258.53,
+        "acceptance_probability": 0.00387,
+        "abort_cap": 131072,
+        "abort_probability_log2": -732.9
+      }
+    }
+  ],
+  "computed_sizes_bytes": {
+    "32": 46670,
+    "64": 55886,
+    "96": 65102,
+    "128": 74318
+  },
+  "reference_sizes_bytes": {
+    "commitment": 7680,
+    "opening_proof": 8672,
+    "in_band_envelope_v1": 16421,
+    "alternative_b_binary_payload": {
+      "description": "binary proof on Com(encode_bits(p)), exactly 32-byte payloads per polynomial",
+      "commitment_plus_proof_per_32_bytes": 52814,
+      "binary_proof": 45134
+    },
+    "full_24_bit_range_all_coefficients_hypothetical": {
+      "binary_polys": 24,
+      "proof_bytes": 258638,
+      "acceptance_probability": 6.485706353758995e-10,
+      "expected_attempts": 1541852105.9
+    }
+  },
+  "note": "single-threaded Python + numpy reference implementation (float64 BLAS for exact negacyclic products); not constant time; machine shared with other jobs"
+}

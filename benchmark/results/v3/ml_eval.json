@@ -1,0 +1,207 @@
+{
+  "frame_pairs": 1200,
+  "clips": [
+    "coastguard",
+    "container",
+    "deadline",
+    "hall_monitor"
+  ],
+  "protocols": {
+    "paired_half_split": {
+      "coefficient/logistic": {
+        "p_e_mean": 0.4217,
+        "auc_mean": 0.5986,
+        "folds": [
+          {
+            "p_e": 0.4217,
+            "auc": 0.5986
+          }
+        ]
+      },
+      "coefficient/fld_ensemble": {
+        "p_e_mean": 0.4058,
+        "auc_mean": 0.623,
+        "folds": [
+          {
+            "p_e": 0.4058,
+            "auc": 0.623
+          }
+        ]
+      },
+      "pixel/logistic": {
+        "p_e_mean": 0.41,
+        "auc_mean": 0.6187,
+        "folds": [
+          {
+            "p_e": 0.41,
+            "auc": 0.6187
+          }
+        ]
+      },
+      "pixel/fld_ensemble": {
+        "p_e_mean": 0.4108,
+        "auc_mean": 0.6356,
+        "folds": [
+          {
+            "p_e": 0.4108,
+            "auc": 0.6356
+          }
+        ]
+      },
+      "combined/logistic": {
+        "p_e_mean": 0.405,
+        "auc_mean": 0.6187,
+        "folds": [
+          {
+            "p_e": 0.405,
+            "auc": 0.6187
+          }
+        ]
+      },
+      "combined/fld_ensemble": {
+        "p_e_mean": 0.37,
+        "auc_mean": 0.6748,
+        "folds": [
+          {
+            "p_e": 0.37,
+            "auc": 0.6748
+          }
+        ]
+      }
+    },
+    "leave_one_clip_out": {
+      "coefficient/logistic": {
+        "p_e_mean": 0.4391,
+        "auc_mean": 0.5676,
+        "folds": [
+          {
+            "p_e": 0.415,
+            "auc": 0.5968
+          },
+          {
+            "p_e": 0.4383,
+            "auc": 0.5722
+          },
+          {
+            "p_e": 0.47,
+            "auc": 0.5207
+          },
+          {
+            "p_e": 0.4333,
+            "auc": 0.5806
+          }
+        ]
+      },
+      "coefficient/fld_ensemble": {
+        "p_e_mean": 0.4229,
+        "auc_mean": 0.5937,
+        "folds": [
+          {
+            "p_e": 0.3983,
+            "auc": 0.6367
+          },
+          {
+            "p_e": 0.4233,
+            "auc": 0.5829
+          },
+          {
+            "p_e": 0.44,
+            "auc": 0.5641
+          },
+          {
+            "p_e": 0.43,
+            "auc": 0.5911
+          }
+        ]
+      },
+      "pixel/logistic": {
+        "p_e_mean": 0.4475,
+        "auc_mean": 0.5488,
+        "folds": [
+          {
+            "p_e": 0.4733,
+            "auc": 0.5184
+          },
+          {
+            "p_e": 0.4517,
+            "auc": 0.544
+          },
+          {
+            "p_e": 0.4733,
+            "auc": 0.5188
+          },
+          {
+            "p_e": 0.3917,
+            "auc": 0.6139
+          }
+        ]
+      },
+      "pixel/fld_ensemble": {
+        "p_e_mean": 0.4433,
+        "auc_mean": 0.5565,
+        "folds": [
+          {
+            "p_e": 0.4683,
+            "auc": 0.5203
+          },
+          {
+            "p_e": 0.465,
+            "auc": 0.5388
+          },
+          {
+            "p_e": 0.46,
+            "auc": 0.5297
+          },
+          {
+            "p_e": 0.38,
+            "auc": 0.6372
+          }
+        ]
+      },
+      "combined/logistic": {
+        "p_e_mean": 0.4513,
+        "auc_mean": 0.551,
+        "folds": [
+          {
+            "p_e": 0.4533,
+            "auc": 0.5507
+          },
+          {
+            "p_e": 0.4483,
+            "auc": 0.5575
+          },
+          {
+            "p_e": 0.4667,
+            "auc": 0.5238
+          },
+          {
+            "p_e": 0.4367,
+            "auc": 0.5721
+          }
+        ]
+      },
+      "combined/fld_ensemble": {
+        "p_e_mean": 0.4225,
+        "auc_mean": 0.5926,
+        "folds": [
+          {
+            "p_e": 0.4383,
+            "auc": 0.5743
+          },
+          {
+            "p_e": 0.4333,
+            "auc": 0.5764
+          },
+          {
+            "p_e": 0.4517,
+            "auc": 0.5526
+          },
+          {
+            "p_e": 0.3667,
+            "auc": 0.6672
+          }
+        ]
+      }
+    }
+  }
+}

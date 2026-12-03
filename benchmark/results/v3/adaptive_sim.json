@@ -1,0 +1,219 @@
+{
+  "protocol": "simulated embedding of the registered envelope (chunk-bytes 3000, 100-frame segments), real stable carriers, coefficient features, FLD ensemble, leave-one-clip-out",
+  "chunk_bytes": 3000,
+  "constraint_height": 10,
+  "clips": {
+    "container_300": {
+      "changes": {
+        "direct": 35487,
+        "stc/uniform": 16538,
+        "stc/magnitude": 19667,
+        "stc/magnitude2": 24153,
+        "stc/texture": 18068,
+        "stc/texture-magnitude-v1": 20466,
+        "stc/texture-magnitude2": 24504,
+        "stc/high-frequency": 20183
+      },
+      "carriers": [
+        50757,
+        50682,
+        47866
+      ],
+      "payload_bits": [
+        24296,
+        24296,
+        22224
+      ]
+    },
+    "coastguard_300": {
+      "changes": {
+        "direct": 35226,
+        "stc/uniform": 19712,
+        "stc/magnitude": 21321,
+        "stc/magnitude2": 23926,
+        "stc/texture": 20603,
+        "stc/texture-magnitude-v1": 22223,
+        "stc/texture-magnitude2": 24573,
+        "stc/high-frequency": 22071
+      },
+      "carriers": [
+        31404,
+        39899,
+        37691
+      ],
+      "payload_bits": [
+        24296,
+        24296,
+        22224
+      ]
+    },
+    "deadline_300": {
+      "changes": {
+        "direct": 35215,
+        "stc/uniform": 16882,
+        "stc/magnitude": 19596,
+        "stc/magnitude2": 23463,
+        "stc/texture": 18400,
+        "stc/texture-magnitude-v1": 20497,
+        "stc/texture-magnitude2": 23786,
+        "stc/high-frequency": 21368
+      },
+      "carriers": [
+        46589,
+        48743,
+        47329
+      ],
+      "payload_bits": [
+        24296,
+        24296,
+        22224
+      ]
+    }
+  },
+  "detection": {
+    "direct": {
+      "p_e_mean": 0.3995,
+      "auc_mean": 0.6149,
+      "folds": {
+        "coastguard_300": {
+          "p_e": 0.3867,
+          "auc": 0.6327
+        },
+        "container_300": {
+          "p_e": 0.425,
+          "auc": 0.5902
+        },
+        "deadline_300": {
+          "p_e": 0.3867,
+          "auc": 0.6217
+        }
+      }
+    },
+    "stc/uniform": {
+      "p_e_mean": 0.4528,
+      "auc_mean": 0.547,
+      "folds": {
+        "coastguard_300": {
+          "p_e": 0.4467,
+          "auc": 0.5598
+        },
+        "container_300": {
+          "p_e": 0.4633,
+          "auc": 0.5313
+        },
+        "deadline_300": {
+          "p_e": 0.4483,
+          "auc": 0.55
+        }
+      }
+    },
+    "stc/magnitude": {
+      "p_e_mean": 0.4467,
+      "auc_mean": 0.555,
+      "folds": {
+        "coastguard_300": {
+          "p_e": 0.4383,
+          "auc": 0.5757
+        },
+        "container_300": {
+          "p_e": 0.455,
+          "auc": 0.5407
+        },
+        "deadline_300": {
+          "p_e": 0.4467,
+          "auc": 0.5485
+        }
+      }
+    },
+    "stc/magnitude2": {
+      "p_e_mean": 0.4305,
+      "auc_mean": 0.58,
+      "folds": {
+        "coastguard_300": {
+          "p_e": 0.4333,
+          "auc": 0.5792
+        },
+        "container_300": {
+          "p_e": 0.45,
+          "auc": 0.5634
+        },
+        "deadline_300": {
+          "p_e": 0.4083,
+          "auc": 0.5975
+        }
+      }
+    },
+    "stc/texture": {
+      "p_e_mean": 0.4395,
+      "auc_mean": 0.5582,
+      "folds": {
+        "coastguard_300": {
+          "p_e": 0.4217,
+          "auc": 0.586
+        },
+        "container_300": {
+          "p_e": 0.45,
+          "auc": 0.5419
+        },
+        "deadline_300": {
+          "p_e": 0.4467,
+          "auc": 0.5466
+        }
+      }
+    },
+    "stc/texture-magnitude-v1": {
+      "p_e_mean": 0.43,
+      "auc_mean": 0.575,
+      "folds": {
+        "coastguard_300": {
+          "p_e": 0.4167,
+          "auc": 0.5967
+        },
+        "container_300": {
+          "p_e": 0.44,
+          "auc": 0.5598
+        },
+        "deadline_300": {
+          "p_e": 0.4333,
+          "auc": 0.5686
+        }
+      }
+    },
+    "stc/texture-magnitude2": {
+      "p_e_mean": 0.4222,
+      "auc_mean": 0.5925,
+      "folds": {
+        "coastguard_300": {
+          "p_e": 0.42,
+          "auc": 0.5946
+        },
+        "container_300": {
+          "p_e": 0.44,
+          "auc": 0.5749
+        },
+        "deadline_300": {
+          "p_e": 0.4067,
+          "auc": 0.6081
+        }
+      }
+    },
+    "stc/high-frequency": {
+      "p_e_mean": 0.4633,
+      "auc_mean": 0.5302,
+      "folds": {
+        "coastguard_300": {
+          "p_e": 0.45,
+          "auc": 0.5455
+        },
+        "container_300": {
+          "p_e": 0.47,
+          "auc": 0.517
+        },
+        "deadline_300": {
+          "p_e": 0.47,
+          "auc": 0.5282
+        }
+      }
+    }
+  }
+}

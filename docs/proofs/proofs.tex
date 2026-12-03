@@ -1,0 +1,55 @@
+% Security model and proofs of the lattice-ZK video system, as a standalone
+% document. The three sections were written for the manuscript (removed
+% 2026-10-28) and are kept here unchanged, except two cross-references to
+% manuscript sections, which now point to files.
+%
+% Build (pdfLaTeX, T5 Vietnamese fonts from vntex):
+%   latexmk -pdf proofs.tex
+\documentclass[11pt]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{cmap}
+  \usepackage[utf8]{inputenc}
+  \usepackage[T5]{fontenc}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+
+% Theorem environments shared by the three sections (they do not redefine them).
+\newtheorem{definition}{Định nghĩa}
+\newtheorem{lemma}{Bổ đề}
+\newtheorem{theorem}{Định lý}
+\newtheorem{proposition}{Mệnh đề}
+\newtheorem{corollary}{Hệ quả}
+\newtheorem{remark}{Nhận xét}
+\renewcommand{\proofname}{Chứng minh}
+
+\newcommand{\Hash}{\mathsf{H}}
+\newcommand{\SIB}{\mathsf{SampleInBall}}
+\newcommand{\todo}[1]{\textbf{[TODO: #1]}}
+
+\title{Mô hình an toàn và các chứng minh\\
+  \large Hệ thống chứng minh tri thức không lộ trên dàn nhúng trong video H.264}
+\date{}
+
+\begin{document}
+\maketitle
+
+\input{security}
+
+\appendix
+\input{security_appendix}
+\input{binary_proof}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,40 @@
+{
+  "parameter_set": "bdlop-open-128-v2",
+  "parameter_id": "c10dafa50278f29eafdddcdbffcb2c377b6a0dccf800db59a393332ac1724e02",
+  "key_sha256": "17f766486181f0b5ee7f2de2fac2b553b9ac2c6a98b66acec9f4fb8dcd9ee2ee",
+  "vectors": [
+    {
+      "name": "empty-payload",
+      "payload_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "payload_bytes": 0,
+      "statement_hex": "",
+      "commitment_sha256": "791eb801f2cec3291833800004dafdacaddae2626a7e12c86d3cb6e56d2e964e",
+      "opening_proof_sha256": "2ed75e362b1564be901d0cea1dc40e2d017cd7effe68c5d9720fe267c9662059",
+      "opening_attempts": 8,
+      "equality_proof_sha256": "87b5549abd9e99929203277133296784035c21e7a6eef6e23e9f7ac0e965cc97",
+      "equality_attempts": 6
+    },
+    {
+      "name": "short-payload",
+      "payload_sha256": "bd32fc129825ccf4bb09408c6afadcfd549ae4cefbec97c7336e37aab65ae4a8",
+      "payload_bytes": 7,
+      "statement_hex": "6b61742073746174656d656e742031",
+      "commitment_sha256": "411cfd6fa2df7bb8f6c87775e61bb224eba79cee179d79761b8823b8fdd8bb91",
+      "opening_proof_sha256": "fa7653311b45f4e86adf34be3cfd64c402ea83dba913e35d8173146fe43da1c1",
+      "opening_attempts": 33,
+      "equality_proof_sha256": "f713fd2a409ce3ba3146d7d84da580ba07339edf14f2fd1655eb71dd0aeb82ac",
+      "equality_attempts": 10
+    },
+    {
+      "name": "max-payload",
+      "payload_sha256": "3a20f86f589272ced3f8f23251557d6ba981e4b9262e873baa3fa244e08b4a8a",
+      "payload_bytes": 766,
+      "statement_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+      "commitment_sha256": "46201178a8813183a763c0aff737bada665981de50cfd2747cf5eaa76cf0bd83",
+      "opening_proof_sha256": "28cb4baca794e026031c08b397b4e294b65837a6880660bbb0a668ffb07546cd",
+      "opening_attempts": 7,
+      "equality_proof_sha256": "32071475791f59a903a36117d061e28f8aecf2fbb347e5c64df4d3ab68a9d59d",
+      "equality_attempts": 57
+    }
+  ]
+}

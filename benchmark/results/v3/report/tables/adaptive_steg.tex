@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\caption{Learned steganalysis $P_E$ for direct and syndrome-trellis coded carriers (900 frame pairs per mode).}
+\label{tab:adaptive-steg}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lllll}
+\toprule
+Protocol & Features / detector & direct & STC uniform & STC texture \\
+\midrule
+leave-one-clip-out & coefficient/logistic & 0.445 & 0.479 & 0.461 \\
+leave-one-clip-out & coefficient/fld\_ensemble & 0.405 & 0.457 & 0.437 \\
+leave-one-clip-out & pixel/logistic & 0.459 & 0.466 & 0.471 \\
+leave-one-clip-out & pixel/fld\_ensemble & 0.445 & 0.453 & 0.450 \\
+leave-one-clip-out & combined/logistic & 0.449 & 0.473 & 0.462 \\
+leave-one-clip-out & combined/fld\_ensemble & 0.413 & 0.457 & 0.439 \\
+paired split & coefficient/logistic & 0.408 & 0.457 & 0.426 \\
+paired split & coefficient/fld\_ensemble & 0.369 & 0.449 & 0.418 \\
+paired split & pixel/logistic & 0.423 & 0.433 & 0.422 \\
+paired split & pixel/fld\_ensemble & 0.407 & 0.432 & 0.416 \\
+paired split & combined/logistic & 0.389 & 0.436 & 0.424 \\
+paired split & combined/fld\_ensemble & 0.347 & 0.419 & 0.404 \\
+leave-one-clip-out & worst case & 0.405 & 0.453 & 0.437 \\
+paired split & worst case & 0.347 & 0.419 & 0.404 \\
+\bottomrule
+\end{tabular}}
+\end{table}

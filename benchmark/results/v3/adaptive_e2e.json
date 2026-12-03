@@ -1,0 +1,846 @@
+{
+  "protocol": "registered BDLOP envelope, chunk-bytes 3000, 100-frame segments; FLD/logistic on per-frame coefficient (340) and SRM-lite (500) features; attacker trains on exact cover/stego pairs",
+  "modes": {
+    "b1adapt": "adaptive",
+    "b1adtex": "adaptive-texture",
+    "b1mag": "magnitude"
+  },
+  "cases": {
+    "container_cif_q22_reg_b1adapt": {
+      "cover": "container_300.h264",
+      "carrier": "adaptive",
+      "carrier_contract": "adaptive-stc-magnitude-video-only-v1",
+      "verified_from_video_alone": true,
+      "envelope_bytes": 8741,
+      "carriers_used": 149305,
+      "segments_used": 3,
+      "changes": {
+        "blocks": 16587,
+        "coefficients": 16587,
+        "magnitude_changes": 16587
+      },
+      "changes_per_envelope_bit": 0.2372,
+      "decoded_quality": {
+        "psnr_average_db": 47.588235,
+        "psnr_is_lossless": false,
+        "ssim_all": 0.999822
+      },
+      "frame_quality": {
+        "frames": 300,
+        "frames_modified": 300,
+        "frames_modified_fraction": 1.0,
+        "luma_psnr_all_frames_db": 45.827,
+        "luma_psnr_modified_frames_db": 45.827,
+        "luma_psnr_worst_frame_db": 36.559
+      },
+      "timings_s": {
+        "embed_s": 175.494,
+        "verify_s": 82.063
+      }
+    },
+    "container_cif_q22_reg_b1adtex": {
+      "cover": "container_300.h264",
+      "carrier": "adaptive-texture",
+      "carrier_contract": "adaptive-stc-magnitude-video-only-v1",
+      "verified_from_video_alone": true,
+      "envelope_bytes": 8741,
+      "carriers_used": 149305,
+      "segments_used": 3,
+      "changes": {
+        "blocks": 20473,
+        "coefficients": 20473,
+        "magnitude_changes": 20473
+      },
+      "changes_per_envelope_bit": 0.2928,
+      "decoded_quality": {
+        "psnr_average_db": 46.410275,
+        "psnr_is_lossless": false,
+        "ssim_all": 0.999831
+      },
+      "frame_quality": {
+        "frames": 300,
+        "frames_modified": 300,
+        "frames_modified_fraction": 1.0,
+        "luma_psnr_all_frames_db": 44.649,
+        "luma_psnr_modified_frames_db": 44.649,
+        "luma_psnr_worst_frame_db": 34.527
+      },
+      "timings_s": {
+        "embed_s": 184.79,
+        "verify_s": 82.982
+      }
+    },
+    "container_cif_q22_reg_b1mag": {
+      "cover": "container_300.h264",
+      "carrier": "magnitude",
+      "carrier_contract": "stable-carriers-video-only-v1",
+      "verified_from_video_alone": true,
+      "envelope_bytes": 8741,
+      "carriers_used": 70816,
+      "segments_used": 3,
+      "changes": {
+        "blocks": 35505,
+        "coefficients": 35505,
+        "magnitude_changes": 35505
+      },
+      "changes_per_envelope_bit": 0.5077,
+      "decoded_quality": {
+        "psnr_average_db": 46.126686,
+        "psnr_is_lossless": false,
+        "ssim_all": 0.999748
+      },
+      "frame_quality": {
+        "frames": 300,
+        "frames_modified": 300,
+        "frames_modified_fraction": 1.0,
+        "luma_psnr_all_frames_db": 44.365,
+        "luma_psnr_modified_frames_db": 44.365,
+        "luma_psnr_worst_frame_db": 35.396
+      },
+      "timings_s": {
+        "embed_s": 179.455,
+        "verify_s": 81.333
+      }
+    },
+    "coastguard_cif_q22_reg_b1adapt": {
+      "cover": "coastguard_300.h264",
+      "carrier": "adaptive",
+      "carrier_contract": "adaptive-stc-magnitude-video-only-v1",
+      "verified_from_video_alone": true,
+      "envelope_bytes": 8741,
+      "carriers_used": 108994,
+      "segments_used": 3,
+      "changes": {
+        "blocks": 19798,
+        "coefficients": 19798,
+        "magnitude_changes": 19798
+      },
+      "changes_per_envelope_bit": 0.2831,
+      "decoded_quality": {
+        "psnr_average_db": 45.464156,
+        "psnr_is_lossless": false,
+        "ssim_all": 0.99973
+      },
+      "frame_quality": {
+        "frames": 300,
+        "frames_modified": 300,
+        "frames_modified_fraction": 1.0,
+        "luma_psnr_all_frames_db": 43.704,
+        "luma_psnr_modified_frames_db": 43.704,
+        "luma_psnr_worst_frame_db": 35.217
+      },
+      "timings_s": {
+        "embed_s": 224.126,
+        "verify_s": 104.588
+      }
+    },
+    "coastguard_cif_q22_reg_b1adtex": {
+      "cover": "coastguard_300.h264",
+      "carrier": "adaptive-texture",
+      "carrier_contract": "adaptive-stc-magnitude-video-only-v1",
+      "verified_from_video_alone": true,
+      "envelope_bytes": 8741,
+      "carriers_used": 108994,
+      "segments_used": 3,
+      "changes": {
+        "blocks": 22195,
+        "coefficients": 22195,
+        "magnitude_changes": 22195
+      },
+      "changes_per_envelope_bit": 0.3174,
+      "decoded_quality": {
+        "psnr_average_db": 44.681465,
+        "psnr_is_lossless": false,
+        "ssim_all": 0.999723
+      },
+      "frame_quality": {
+        "frames": 300,
+        "frames_modified": 300,
+        "frames_modified_fraction": 1.0,
+        "luma_psnr_all_frames_db": 42.921,
+        "luma_psnr_modified_frames_db": 42.921,
+        "luma_psnr_worst_frame_db": 34.294
+      },
+      "timings_s": {
+        "embed_s": 231.305,
+        "verify_s": 105.85
+      }
+    },
+    "coastguard_cif_q22_reg_b1mag": {
+      "cover": "coastguard_300.h264",
+      "carrier": "magnitude",
+      "carrier_contract": "stable-carriers-video-only-v1",
+      "verified_from_video_alone": true,
+      "envelope_bytes": 8741,
+      "carriers_used": 70816,
+      "segments_used": 3,
+      "changes": {
+        "blocks": 35480,
+        "coefficients": 35480,
+        "magnitude_changes": 35480
+      },
+      "changes_per_envelope_bit": 0.5074,
+      "decoded_quality": {
+        "psnr_average_db": 43.024595,
+        "psnr_is_lossless": false,
+        "ssim_all": 0.999549
+      },
+      "frame_quality": {
+        "frames": 300,
+        "frames_modified": 300,
+        "frames_modified_fraction": 1.0,
+        "luma_psnr_all_frames_db": 41.264,
+        "luma_psnr_modified_frames_db": 41.264,
+        "luma_psnr_worst_frame_db": 33.164
+      },
+      "timings_s": {
+        "embed_s": 226.843,
+        "verify_s": 105.947
+      }
+    },
+    "deadline_cif_q22_reg_b1adapt": {
+      "cover": "deadline_300.h264",
+      "carrier": "adaptive",
+      "carrier_contract": "adaptive-stc-magnitude-video-only-v1",
+      "verified_from_video_alone": true,
+      "envelope_bytes": 8741,
+      "carriers_used": 142661,
+      "segments_used": 3,
+      "changes": {
+        "blocks": 16911,
+        "coefficients": 16911,
+        "magnitude_changes": 16911
+      },
+      "changes_per_envelope_bit": 0.2418,
+      "decoded_quality": {
+        "psnr_average_db": 43.40341,
+        "psnr_is_lossless": false,
+        "ssim_all": 0.999566
+      },
+      "frame_quality": {
+        "frames": 300,
+        "frames_modified": 300,
+        "frames_modified_fraction": 1.0,
+        "luma_psnr_all_frames_db": 41.643,
+        "luma_psnr_modified_frames_db": 41.643,
+        "luma_psnr_worst_frame_db": 33.318
+      },
+      "timings_s": {
+        "embed_s": 184.437,
+        "verify_s": 85.629
+      }
+    },
+    "deadline_cif_q22_reg_b1adtex": {
+      "cover": "deadline_300.h264",
+      "carrier": "adaptive-texture",
+      "carrier_contract": "adaptive-stc-magnitude-video-only-v1",
+      "verified_from_video_alone": true,
+      "envelope_bytes": 8741,
+      "carriers_used": 142661,
+      "segments_used": 3,
+      "changes": {
+        "blocks": 20487,
+        "coefficients": 20487,
+        "magnitude_changes": 20487
+      },
+      "changes_per_envelope_bit": 0.293,
+      "decoded_quality": {
+        "psnr_average_db": 41.366599,
+        "psnr_is_lossless": false,
+        "ssim_all": 0.999439
+      },
+      "frame_quality": {
+        "frames": 300,
+        "frames_modified": 300,
+        "frames_modified_fraction": 1.0,
+        "luma_psnr_all_frames_db": 39.606,
+        "luma_psnr_modified_frames_db": 39.606,
+        "luma_psnr_worst_frame_db": 30.726
+      },
+      "timings_s": {
+        "embed_s": 189.873,
+        "verify_s": 85.689
+      }
+    },
+    "deadline_cif_q22_reg_b1mag": {
+      "cover": "deadline_300.h264",
+      "carrier": "magnitude",
+      "carrier_contract": "stable-carriers-video-only-v1",
+      "verified_from_video_alone": true,
+      "envelope_bytes": 8741,
+      "carriers_used": 70816,
+      "segments_used": 3,
+      "changes": {
+        "blocks": 35521,
+        "coefficients": 35521,
+        "magnitude_changes": 35521
+      },
+      "changes_per_envelope_bit": 0.508,
+      "decoded_quality": {
+        "psnr_average_db": 41.135629,
+        "psnr_is_lossless": false,
+        "ssim_all": 0.999268
+      },
+      "frame_quality": {
+        "frames": 300,
+        "frames_modified": 300,
+        "frames_modified_fraction": 1.0,
+        "luma_psnr_all_frames_db": 39.375,
+        "luma_psnr_modified_frames_db": 39.375,
+        "luma_psnr_worst_frame_db": 31.278
+      },
+      "timings_s": {
+        "embed_s": 185.696,
+        "verify_s": 84.886
+      }
+    }
+  },
+  "detection": {
+    "b1adapt": {
+      "frame_pairs": 900,
+      "clips": [
+        "coastguard",
+        "container",
+        "deadline"
+      ],
+      "protocols": {
+        "paired_half_split": {
+          "coefficient/logistic": {
+            "p_e_mean": 0.4567,
+            "auc_mean": 0.5451,
+            "folds": [
+              {
+                "p_e": 0.4567,
+                "auc": 0.5451
+              }
+            ]
+          },
+          "coefficient/fld_ensemble": {
+            "p_e_mean": 0.4489,
+            "auc_mean": 0.5573,
+            "folds": [
+              {
+                "p_e": 0.4489,
+                "auc": 0.5573
+              }
+            ]
+          },
+          "pixel/logistic": {
+            "p_e_mean": 0.4333,
+            "auc_mean": 0.5807,
+            "folds": [
+              {
+                "p_e": 0.4333,
+                "auc": 0.5807
+              }
+            ]
+          },
+          "pixel/fld_ensemble": {
+            "p_e_mean": 0.4322,
+            "auc_mean": 0.5925,
+            "folds": [
+              {
+                "p_e": 0.4322,
+                "auc": 0.5925
+              }
+            ]
+          },
+          "combined/logistic": {
+            "p_e_mean": 0.4356,
+            "auc_mean": 0.5789,
+            "folds": [
+              {
+                "p_e": 0.4356,
+                "auc": 0.5789
+              }
+            ]
+          },
+          "combined/fld_ensemble": {
+            "p_e_mean": 0.4189,
+            "auc_mean": 0.6037,
+            "folds": [
+              {
+                "p_e": 0.4189,
+                "auc": 0.6037
+              }
+            ]
+          }
+        },
+        "leave_one_clip_out": {
+          "coefficient/logistic": {
+            "p_e_mean": 0.4789,
+            "auc_mean": 0.5123,
+            "folds": [
+              {
+                "p_e": 0.475,
+                "auc": 0.5202
+              },
+              {
+                "p_e": 0.4833,
+                "auc": 0.5073
+              },
+              {
+                "p_e": 0.4783,
+                "auc": 0.5093
+              }
+            ]
+          },
+          "coefficient/fld_ensemble": {
+            "p_e_mean": 0.4572,
+            "auc_mean": 0.5314,
+            "folds": [
+              {
+                "p_e": 0.4417,
+                "auc": 0.5583
+              },
+              {
+                "p_e": 0.4683,
+                "auc": 0.5094
+              },
+              {
+                "p_e": 0.4617,
+                "auc": 0.5265
+              }
+            ]
+          },
+          "pixel/logistic": {
+            "p_e_mean": 0.4661,
+            "auc_mean": 0.523,
+            "folds": [
+              {
+                "p_e": 0.47,
+                "auc": 0.5059
+              },
+              {
+                "p_e": 0.4617,
+                "auc": 0.5294
+              },
+              {
+                "p_e": 0.4667,
+                "auc": 0.5336
+              }
+            ]
+          },
+          "pixel/fld_ensemble": {
+            "p_e_mean": 0.4533,
+            "auc_mean": 0.5456,
+            "folds": [
+              {
+                "p_e": 0.4767,
+                "auc": 0.5117
+              },
+              {
+                "p_e": 0.4633,
+                "auc": 0.5332
+              },
+              {
+                "p_e": 0.42,
+                "auc": 0.592
+              }
+            ]
+          },
+          "combined/logistic": {
+            "p_e_mean": 0.4733,
+            "auc_mean": 0.5165,
+            "folds": [
+              {
+                "p_e": 0.4733,
+                "auc": 0.5114
+              },
+              {
+                "p_e": 0.4733,
+                "auc": 0.5223
+              },
+              {
+                "p_e": 0.4733,
+                "auc": 0.5159
+              }
+            ]
+          },
+          "combined/fld_ensemble": {
+            "p_e_mean": 0.4572,
+            "auc_mean": 0.5426,
+            "folds": [
+              {
+                "p_e": 0.4733,
+                "auc": 0.5178
+              },
+              {
+                "p_e": 0.465,
+                "auc": 0.5346
+              },
+              {
+                "p_e": 0.4333,
+                "auc": 0.5754
+              }
+            ]
+          }
+        }
+      }
+    },
+    "b1adtex": {
+      "frame_pairs": 900,
+      "clips": [
+        "coastguard",
+        "container",
+        "deadline"
+      ],
+      "protocols": {
+        "paired_half_split": {
+          "coefficient/logistic": {
+            "p_e_mean": 0.4256,
+            "auc_mean": 0.5809,
+            "folds": [
+              {
+                "p_e": 0.4256,
+                "auc": 0.5809
+              }
+            ]
+          },
+          "coefficient/fld_ensemble": {
+            "p_e_mean": 0.4178,
+            "auc_mean": 0.5895,
+            "folds": [
+              {
+                "p_e": 0.4178,
+                "auc": 0.5895
+              }
+            ]
+          },
+          "pixel/logistic": {
+            "p_e_mean": 0.4222,
+            "auc_mean": 0.6,
+            "folds": [
+              {
+                "p_e": 0.4222,
+                "auc": 0.6
+              }
+            ]
+          },
+          "pixel/fld_ensemble": {
+            "p_e_mean": 0.4156,
+            "auc_mean": 0.6134,
+            "folds": [
+              {
+                "p_e": 0.4156,
+                "auc": 0.6134
+              }
+            ]
+          },
+          "combined/logistic": {
+            "p_e_mean": 0.4244,
+            "auc_mean": 0.5961,
+            "folds": [
+              {
+                "p_e": 0.4244,
+                "auc": 0.5961
+              }
+            ]
+          },
+          "combined/fld_ensemble": {
+            "p_e_mean": 0.4044,
+            "auc_mean": 0.6384,
+            "folds": [
+              {
+                "p_e": 0.4044,
+                "auc": 0.6384
+              }
+            ]
+          }
+        },
+        "leave_one_clip_out": {
+          "coefficient/logistic": {
+            "p_e_mean": 0.4611,
+            "auc_mean": 0.5367,
+            "folds": [
+              {
+                "p_e": 0.465,
+                "auc": 0.5322
+              },
+              {
+                "p_e": 0.4517,
+                "auc": 0.5525
+              },
+              {
+                "p_e": 0.4667,
+                "auc": 0.5255
+              }
+            ]
+          },
+          "coefficient/fld_ensemble": {
+            "p_e_mean": 0.4372,
+            "auc_mean": 0.5599,
+            "folds": [
+              {
+                "p_e": 0.4233,
+                "auc": 0.5758
+              },
+              {
+                "p_e": 0.45,
+                "auc": 0.5449
+              },
+              {
+                "p_e": 0.4383,
+                "auc": 0.5589
+              }
+            ]
+          },
+          "pixel/logistic": {
+            "p_e_mean": 0.4706,
+            "auc_mean": 0.5246,
+            "folds": [
+              {
+                "p_e": 0.4817,
+                "auc": 0.5036
+              },
+              {
+                "p_e": 0.4733,
+                "auc": 0.5234
+              },
+              {
+                "p_e": 0.4567,
+                "auc": 0.5469
+              }
+            ]
+          },
+          "pixel/fld_ensemble": {
+            "p_e_mean": 0.45,
+            "auc_mean": 0.5576,
+            "folds": [
+              {
+                "p_e": 0.4767,
+                "auc": 0.5108
+              },
+              {
+                "p_e": 0.4633,
+                "auc": 0.5365
+              },
+              {
+                "p_e": 0.41,
+                "auc": 0.6256
+              }
+            ]
+          },
+          "combined/logistic": {
+            "p_e_mean": 0.4622,
+            "auc_mean": 0.534,
+            "folds": [
+              {
+                "p_e": 0.465,
+                "auc": 0.5234
+              },
+              {
+                "p_e": 0.4583,
+                "auc": 0.5456
+              },
+              {
+                "p_e": 0.4633,
+                "auc": 0.5329
+              }
+            ]
+          },
+          "combined/fld_ensemble": {
+            "p_e_mean": 0.4389,
+            "auc_mean": 0.5635,
+            "folds": [
+              {
+                "p_e": 0.4667,
+                "auc": 0.5296
+              },
+              {
+                "p_e": 0.445,
+                "auc": 0.5527
+              },
+              {
+                "p_e": 0.405,
+                "auc": 0.6082
+              }
+            ]
+          }
+        }
+      }
+    },
+    "b1mag": {
+      "frame_pairs": 900,
+      "clips": [
+        "coastguard",
+        "container",
+        "deadline"
+      ],
+      "protocols": {
+        "paired_half_split": {
+          "coefficient/logistic": {
+            "p_e_mean": 0.4078,
+            "auc_mean": 0.6174,
+            "folds": [
+              {
+                "p_e": 0.4078,
+                "auc": 0.6174
+              }
+            ]
+          },
+          "coefficient/fld_ensemble": {
+            "p_e_mean": 0.3689,
+            "auc_mean": 0.6608,
+            "folds": [
+              {
+                "p_e": 0.3689,
+                "auc": 0.6608
+              }
+            ]
+          },
+          "pixel/logistic": {
+            "p_e_mean": 0.4233,
+            "auc_mean": 0.6007,
+            "folds": [
+              {
+                "p_e": 0.4233,
+                "auc": 0.6007
+              }
+            ]
+          },
+          "pixel/fld_ensemble": {
+            "p_e_mean": 0.4067,
+            "auc_mean": 0.6247,
+            "folds": [
+              {
+                "p_e": 0.4067,
+                "auc": 0.6247
+              }
+            ]
+          },
+          "combined/logistic": {
+            "p_e_mean": 0.3889,
+            "auc_mean": 0.6439,
+            "folds": [
+              {
+                "p_e": 0.3889,
+                "auc": 0.6439
+              }
+            ]
+          },
+          "combined/fld_ensemble": {
+            "p_e_mean": 0.3467,
+            "auc_mean": 0.6949,
+            "folds": [
+              {
+                "p_e": 0.3467,
+                "auc": 0.6949
+              }
+            ]
+          }
+        },
+        "leave_one_clip_out": {
+          "coefficient/logistic": {
+            "p_e_mean": 0.445,
+            "auc_mean": 0.5546,
+            "folds": [
+              {
+                "p_e": 0.455,
+                "auc": 0.5509
+              },
+              {
+                "p_e": 0.4283,
+                "auc": 0.5688
+              },
+              {
+                "p_e": 0.4517,
+                "auc": 0.5441
+              }
+            ]
+          },
+          "coefficient/fld_ensemble": {
+            "p_e_mean": 0.405,
+            "auc_mean": 0.6132,
+            "folds": [
+              {
+                "p_e": 0.4067,
+                "auc": 0.6161
+              },
+              {
+                "p_e": 0.415,
+                "auc": 0.5944
+              },
+              {
+                "p_e": 0.3933,
+                "auc": 0.629
+              }
+            ]
+          },
+          "pixel/logistic": {
+            "p_e_mean": 0.4594,
+            "auc_mean": 0.5317,
+            "folds": [
+              {
+                "p_e": 0.475,
+                "auc": 0.5139
+              },
+              {
+                "p_e": 0.4533,
+                "auc": 0.5431
+              },
+              {
+                "p_e": 0.45,
+                "auc": 0.5382
+              }
+            ]
+          },
+          "pixel/fld_ensemble": {
+            "p_e_mean": 0.4445,
+            "auc_mean": 0.56,
+            "folds": [
+              {
+                "p_e": 0.4717,
+                "auc": 0.5164
+              },
+              {
+                "p_e": 0.455,
+                "auc": 0.5459
+              },
+              {
+                "p_e": 0.4067,
+                "auc": 0.6177
+              }
+            ]
+          },
+          "combined/logistic": {
+            "p_e_mean": 0.4494,
+            "auc_mean": 0.5536,
+            "folds": [
+              {
+                "p_e": 0.4583,
+                "auc": 0.5419
+              },
+              {
+                "p_e": 0.4383,
+                "auc": 0.5719
+              },
+              {
+                "p_e": 0.4517,
+                "auc": 0.5469
+              }
+            ]
+          },
+          "combined/fld_ensemble": {
+            "p_e_mean": 0.4133,
+            "auc_mean": 0.6034,
+            "folds": [
+              {
+                "p_e": 0.4233,
+                "auc": 0.5764
+              },
+              {
+                "p_e": 0.4317,
+                "auc": 0.5861
+              },
+              {
+                "p_e": 0.385,
+                "auc": 0.6477
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

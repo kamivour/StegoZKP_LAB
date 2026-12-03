@@ -1,0 +1,605 @@
+% Full proofs for sections/security.tex and the specification/code
+% cross-check. Input after \appendices in main.tex. Uses the macros that
+% sections/security.tex provides.
+
+\section{Các chứng minh an toàn}
+\label{app:security-proofs}
+
+\subsection{Quy ước}
+
+Các oracle ngẫu nhiên được lấy mẫu lười (lazily). Một điểm của $\Hfs$ được
+\emph{xác định} một khi nó đã được truy vấn hoặc lập trình; một truy vấn tại
+một điểm chưa xác định là \emph{mới} (fresh). $Q_H$ chặn mọi truy vấn oracle
+ngẫu nhiên của đối thủ, bao gồm các truy vấn của bên kiểm chứng trong
+$\mathcal O_{\mathsf{Ver}}$ và một lần kiểm chứng cuối, còn $Q_P$ chặn số chứng
+minh trung thực. Mọi phép rút gọn dưới đây tự chạy toàn bộ thí nghiệm, điều mà
+nó làm được vì việc kiểm chứng là công khai và mọi cam kết trung thực đều do
+bên thách thức sinh ra. Đối với oracle mở rộng khóa có một điểm duy nhất (thẻ
+khóa theo sau bởi $\pid$); một phép rút gọn cần cấy một ma trận thách thức sẽ
+lập trình điểm này trước khi đối thủ bắt đầu, điều này khiến $\mathsf{ck}$ được
+phân phối đúng như một khóa đều.
+
+\subsection{Chứng minh Bổ đề~\ref{lem:hvzk}}
+
+Cố định $r\in S_1^k$ và $c\in\Cset$, và đặt $v=cr\in\mathbb Z^{kN}$ là tích
+negacyclic nguyên. Vì $\norm{v}_\infty\le\norm{c}_1\norm{r}_\infty
+\le\kappa<q/2$, việc tâm hóa tích theo modulo $q$ khôi phục $v$ một cách chính
+xác, đúng như những gì phần hiện thực tính (\texttt{opening\_proof.py:79--80}).
+Với một tọa độ và bất kỳ $a\in[-B,B]$, $\Pr[y_i+v_i=a]=\Pr[y_i=a-v_i]=1/2\gamma$,
+bởi vì $a-v_i\in[-B-\kappa,B+\kappa]=[-\gamma+1,\gamma-1]$ nằm trong dải mặt nạ.
+Các tọa độ độc lập, nên $\Pr[z=z_0]=(2\gamma)^{-kN}$ với mọi $z_0\in Z$. Lấy
+tổng trên $Z$ cho xác suất chấp nhận $|Z|(2\gamma)^{-kN}=p_{\mathrm{acc}}$, và
+với điều kiện được chấp nhận thì $z$ đều trên $Z$; không đại lượng nào phụ thuộc
+vào $r$ hay $c$. \qed
+
+\subsection{Chứng minh Bổ đề~\ref{lem:sim}}
+
+\emph{Bên chứng minh thực} (\texttt{opening\_proof.py:86--109}). Trên $(x,t,r)$:
+rút $e\leftarrow\{0,1\}^{256}$; $K=H_{\mathsf{hg}}(e\|x,t,r\text{ có tiền tố độ dài})$;
+với $i=1,\dots,\Amax$: $y_i=H_{\mathsf y}(K\|i)\in Y$, $w_i=B_1y_i$,
+$h_i=\Hfs(\pid,x,t,w_i)$, $c_i=G(h_i)$, $z_i=y_i+c_ir$; xuất ra $(h_i,z_i)$ tại
+$i$ đầu tiên có $z_i\in Z$, hoặc $\bot$ sau $\Amax$ lần loại bỏ.
+
+\emph{Bộ mô phỏng} $\mathcal S(x,t)$. Xuất ra $\bot$ với xác suất
+$(1-p_{\mathrm{acc}})^{\Amax}$. Ngược lại rút $h\leftarrow\{0,1\}^{256}$ và
+$z\leftarrow Z$, đặt $w=B_1z-G(h)t_1$; nếu $\Hfs$ đã xác định tại
+$(\pid,x,t,w)$ thì loại bỏ; ngược lại lập trình $\Hfs(\pid,x,t,w):=h$ và xuất ra
+$(h,z)$. Bộ mô phỏng không bao giờ dùng $r$.
+
+Chúng tôi chặn độ thay đổi trên mỗi chứng minh; một cận hợp (union bound) trên
+$Q_P$ chứng minh cho ta bổ đề. Viết $\eta_y=nN\log_2(2\gamma)$. Bởi vì
+$B_1=[I_n|B_1']$, $n$ hàng đầu của $w=B_1y$ là $y_{[1..n]}+B_1'y_{[n+1..k]}$,
+một ảnh song ánh của $y_{[1..n]}$ với $y_{[n+1..k]}$ cố định; do đó
+$H_\infty(w)\ge\eta_y$ cho một mặt nạ đều,
+$H_\infty(w)\ge\eta_y-\log_2\frac1{1-p_{\mathrm{acc}}}\ge\eta$ cho một mặt nạ
+với điều kiện bị loại bỏ, và $H_\infty(w)\ge\eta$ cho một $w=B_1z-ct_1$ được
+mô phỏng với $z$ đều trên $Z$.
+
+\begin{itemize}
+\item[$G_0$:] bên chứng minh thực.
+\item[$G_1$:] $K$ được thay bằng một giá trị đều. Hai trò chơi chỉ khác nhau
+  nếu một truy vấn nào đó tới $H_{\mathsf{hg}}$ khác với truy vấn của chính bên
+  chứng minh bắt đầu bằng $e$: tối đa $(Q_H+Q_P)2^{-256}$.
+\item[$G_2$:] mỗi $y_i$ được thay bằng một phần tử đều mới của $Y$. Hai trò
+  chơi chỉ khác nhau nếu $H_{\mathsf y}$ bị truy vấn ở nơi khác tại $K\|i$: tối
+  đa $(Q_H+Q_P)2^{-256}$.
+\item[$G_3$:] trong một lần thử bị loại, bên chứng minh rút $h_i$ một cách đều
+  và đặt $c_i=G(h_i)$ mà không truy vấn hay xác định $\Hfs$. Hai trò chơi chỉ
+  khác nhau nếu điểm $(\pid,x,t,w_i)$, tại bất kỳ thời điểm nào, bị $\mathcal A$
+  truy vấn hoặc được một chứng minh trung thực khác xác định: tối đa
+  $\Amax(Q_H+\Amax Q_P)2^{-\eta}$. Đây là bước liên quan tới các truy vấn
+  oracle ngẫu nhiên ẩn của các lần thử bị loại~\cite{ref:barbosa,ref:devevey}.
+\item[$G_4$:] điểm của lần thử được chấp nhận được xác định bởi truy vấn của
+  bên chứng minh; nó là mới ngoại trừ với xác suất $(Q_H+(\Amax+1)Q_P)2^{-\eta}$.
+  Với điều kiện là mới, $h_i$ đều trong mọi lần thử và, theo
+  Bổ đề~\ref{lem:hvzk}, lần thử $i$ được chấp nhận với xác suất đúng bằng
+  $p_{\mathrm{acc}}$ bất kể $h_i$, $c_i$ và $r$. Vậy chỉ số của lần chấp nhận
+  đầu tiên là hình học bị cắt cụt, và với điều kiện được chấp nhận, $h$ đều và
+  $z$ đều trên $Z$, độc lập với nhau và với $r$. Các lần thử bị loại không còn
+  liên kết với oracle nào sau $G_3$ và có thể được bỏ đi. Khi đó đầu ra và định
+  nghĩa oracle $\Hfs(\pid,x,t,B_1z-G(h)t_1)=h$ được phân phối đúng như trong
+  $\mathcal S$, mà sự kiện loại bỏ của nó chính là sự kiện không-mới vừa được
+  chặn.
+\end{itemize}
+Tổng trên mỗi chứng minh là $2(Q_H+Q_P)2^{-256}+(\Amax+1)(Q_H+(\Amax+1)Q_P)2^{-\eta}$.
+
+Đối với $\Pi_{\mathsf{eq}}$ (\texttt{equality\_proof.py:58--104}), bên chứng
+minh rút hai mặt nạ mỗi lần thử, thông báo $(w_a,w_b,u)=(B_1y_a,B_1y_b,\langle b_2,y_a-y_b\rangle)$
+và chấp nhận khi và chỉ khi cả hai đáp ứng đều nằm trong $Z$. Theo
+Bổ đề~\ref{lem:hvzk} áp dụng cho mỗi đáp ứng, sự chấp nhận có xác suất đúng bằng
+$p_{\mathrm{acc}}^2$ và $(z_a,z_b)$ được chấp nhận đều trên $Z^2$. Bộ mô phỏng
+lấy mẫu $(h,z_a,z_b)$, đặt $w_a=B_1z_a-ct_{1,a}$, $w_b=B_1z_b-ct_{1,b}$,
+$u=\langle b_2,z_a-z_b\rangle-c(t_{2,a}-t_{2,b})$ và lập trình $H_{\mathsf{eq}}$;
+thông báo có min-entropy ít nhất $\eta$ thông qua $w_a$. Cùng các bước lai cho
+cùng cận. \qed
+
+\subsection{Một bổ đề trích xuất bằng rẽ nhánh}
+
+\begin{lemma}[Trích xuất]
+\label{lem:fork}
+Gọi $\mathcal B$ là một thuật toán với các đồng xu $\rho$ thực hiện nhiều nhất
+$Q$ truy vấn mới tới $\Hfs$, được trả lời bởi $h_1,\dots,h_Q\leftarrow\{0,1\}^{256}$
+(oracle $G$ và mọi điểm được $\mathcal B$ lập trình đều do $\rho$ xác định).
+$\mathcal B$ xuất ra $\bot$ hoặc $(J,x^*,t^*,\pi^*)$ sao cho
+$\pi^*=(h_J,z^*)$ được chấp nhận cho $(x^*,t^*)$ và truy vấn mới thứ $J$ là
+$(\pid,x^*,t^*,w^*)$ với $w^*=B_1z^*-G(h_J)t_1^*$. Đặt
+$\mathrm{acc}=\Pr[\mathcal B\neq\bot]$. Tồn tại $\mathcal E$, chạy
+$\mathcal B$ hai lần, xuất ra $x^*$ của lần chạy thứ nhất và một phần mở nới
+lỏng của $t^*$ với xác suất $\varepsilon_{\mathsf{ext}}\ge\mathrm{acc}(\mathrm{acc}/Q-2^{-256})
+-2^{-257}-Q2^{-256}$; tương đương
+\[
+\mathrm{acc}\le Q2^{-256}+\sqrt{Q\bigl(\varepsilon_{\mathsf{ext}}+2^{-257}+Q2^{-256}\bigr)}.
+\]
+\end{lemma}
+\begin{proof}
+$\mathcal E$ là thuật toán rẽ nhánh của Bellare và Neven~\cite{ref:bn06}
+(Bổ đề~1, bổ đề rẽ nhánh tổng quát; xem thêm~\cite{ref:ps00}): chạy
+$\mathcal B(\rho;h_1..h_Q)$; nếu nó trả về $J$, chạy lại nó trên
+$(\rho;h_1..h_{J-1},h'_J..h'_Q)$ với $h'_J,\dots,h'_Q$ mới; thành công nếu lần
+chạy thứ hai trả về cùng $J$ và $h'_J\neq h_J$. Bổ đề đó cho xác suất thành công
+ít nhất $\mathrm{acc}(\mathrm{acc}/Q-2^{-256})$. Hai lần chạy giống hệt nhau cho
+tới truy vấn mới thứ $J$, nên chúng chia sẻ $(x^*,t^*,w^*)$, và trả về $(h_J,z)$,
+$(h'_J,z')$ với $B_1z-ct_1^*=w^*=B_1z'-c't_1^*$ cho $c=G(h_J)$, $c'=G(h'_J)$.
+Giá trị $h'_J$ đều và độc lập với lần chạy thứ nhất; trừ khi nó là một trong
+nhiều nhất $Q$ đầu vào mà tại đó $G$ đã được tính trong lần chạy thứ nhất
+(xác suất $\le Q2^{-256}$), $G(h'_J)$ là một phần tử đều mới của $\Cset$ và
+bằng $c$ với xác suất $1/|\Cset|\le2^{-257}$. Ngược lại
+$f=c-c'\in\Cdiff$ và $\bar r=z-z'$ thỏa $\norm{\bar r}_\infty\le2B$ và
+$B_1\bar r=ft_1^*$. Dạng thứ hai suy ra bằng cách giải bất đẳng thức bậc hai:
+$\mathrm{acc}^2-Q2^{-256}\mathrm{acc}-Q\delta\le0$ với
+$\delta=\varepsilon_{\mathsf{ext}}+2^{-257}+Q2^{-256}$ kéo theo
+$\mathrm{acc}\le Q2^{-256}+\sqrt{Q\delta}$.
+\end{proof}
+
+\subsection{Chứng minh Định lý~\ref{thm:se}}
+
+$G_0$ là $\mathsf{SE}$. Trong $G_1$, mọi chứng minh trung thực đều do bộ mô
+phỏng tạo ra, nên $|\Pr[W_0]-\Pr[W_1]|\le\epszk(Q_P,Q_H)$, trong đó $W_i$ là sự
+kiện thắng. Gọi $\mathsf{Prog}$ là sự kiện $\mathcal A$ thắng trong $G_1$ và
+điểm $(\pid,x^*,t^*,w^*)$ của bên kiểm chứng đã được bộ mô phỏng lập trình, cho
+một bộ ba $(x_i,t_i,\pi_i)\in L$. Khi đó $x^*=x_i$, $t^*=t_i$, $w^*=w_i$, và
+sự chấp nhận buộc $h^*=h_i$, nên $c^*=c_i$. Vì $(x^*,t^*,\pi^*)\notin L$, ta
+có $z^*\neq z_i$, và $B_1z^*-c_it_1^*=B_1z_i-c_it_1^*$ cho
+$B_1(z^*-z_i)=0$ với $0<\norm{z^*-z_i}_\infty\le2B\le\beta$. Một đối thủ M-SIS
+cấy ma trận của nó làm $B_1'$, tự rút $b_2'$, chạy $G_1$ và xuất ra $z^*-z_i$
+thành công mỗi khi $\mathsf{Prog}$ xảy ra, nên
+$\Pr[\mathsf{Prog}]\le\Adv^{\MSIS}$. Ngược lại, điểm của bên kiểm chứng được
+xác định bởi một truy vấn mới, và $\mathcal B$ (chạy $G_1$ và xuất ra chỉ số
+của truy vấn đó) thỏa giả thiết của Bổ đề~\ref{lem:fork} với
+$Q=Q_H$ và $\mathrm{acc}\ge\varepsilon-\epszk-\Adv^{\MSIS}$. Thay vào cho ta
+định lý.
+
+Truy vấn bị rẽ nhánh chứa $x^*$, thứ mà bên kiểm chứng dựng từ các mục ghim của
+nó và từ $\mathsf{Read}(\vid^*)$ (\texttt{video\_pipeline.py:278--284}); nó
+không bao giờ lấy một trường phát biểu nào từ bên chứng minh ngoại trừ $N_s^*$,
+thứ mà nó kiểm tra đối chiếu với kho của nó (hoặc với giá trị cố định) và bản
+thân là một phần của $x^*$. Do đó phần mở trích xuất được được ràng buộc vào các
+giá trị của bên kiểm chứng cho $\mathit{rid}$, $\pid$, gốc sổ đăng ký và epoch,
+$N_s$, chính sách codec, hồ sơ vật mang, $|P|$, $\mathrm{SHA256}(P)$ và $V$. Hai
+phát biểu khác nhau ở bất kỳ trường nào đều khác nhau khi là chuỗi, vì mọi
+trường đều có độ rộng cố định (\texttt{video\_proof.py:68--77}). \qed
+
+\subsection{Chứng minh Định lý~\ref{thm:binding}}
+
+Cho $(\bar r,f,m)$ và $(\bar r',f',m')$ mở $t$ với $m\neq m'$, trong đó một
+phần mở trung thực có $f=1$ và $\norm{\bar r}_\infty\le1$. Từ $ft_1=B_1\bar r$
+và $f't_1=B_1\bar r'$ ta được $B_1x=0$ cho $x=f'\bar r-f\bar r'$. Từ
+$ft_2=\langle b_2,\bar r\rangle+fm$ và $f't_2=\langle b_2,\bar r'\rangle+f'm'$,
+\[
+\langle b_2,x\rangle=f'(ft_2-fm)-f(f't_2-f'm')=ff'(m'-m).
+\]
+Nếu $x\equiv0\pmod q$ thì $ff'(m'-m)=0$ và, vì $f$ và $f'$ khả nghịch
+(Bổ đề~\ref{lem:invertible}; $1$ hiển nhiên), $m=m'$, mâu thuẫn. Chuẩn
+của $x$ tối đa là $\norm{f'}_1\norm{\bar r}_\infty+\norm{f}_1\norm{\bar r'}_\infty$,
+tức $2\kappa\cdot2B+2\kappa\cdot2B=8\kappa B$ cho hai phần mở nới lỏng,
+$2\kappa\cdot1+1\cdot2B$ cho một nới lỏng và một trung thực, và $2$ cho hai phần
+mở trung thực. Tất cả đều tối đa $\beta<q/2$ (hàm khởi tạo tham số bắt buộc
+$2\beta<q$, \texttt{params.py:53--54}), nên $x$ là một vector ngắn khác không
+cả theo modulo $q$ lẫn trên $\mathbb Z$. Phép rút gọn cấy ma trận của nó làm
+$B_1'$, lấy mẫu $b_2'$ và xuất ra $x$. \qed
+
+\subsection{Chứng minh Bổ đề~\ref{lem:row}}
+
+\begin{lemma}[Thể hiện che giấu]
+\label{lem:mlwe-instance}
+Tồn tại một ánh xạ hiệu quả mà, với bất kỳ $m$ nào được chọn sau khi thấy
+$\mathsf{ck}$, gửi một thể hiện M-LWE $(A,u)$, $A\in\Rq^{(n+1)\times\lambda}$,
+tới $(\mathsf{ck},t)$ với $\mathsf{ck}$ đều, sao cho $t=\Com(m;r)$ với
+$r\leftarrow S_1^k$ nếu $u=As+e$, và $t$ đều nếu $u$ đều.
+\end{lemma}
+\begin{proof}
+Viết $A=\bigl[\begin{smallmatrix}A_1\\a_2\end{smallmatrix}\bigr]$ và
+$u=(u_1,u_2)$. Rút $B_{1,2}'\leftarrow\Rq^{n\times1}$ và đặt $b_2'=a_2$,
+$B_{1,3}'=A_1+B_{1,2}'a_2$, điều này làm $\mathsf{ck}$ đều. Cho $m$, đặt
+$t_2=u_2+m$ và $t_1=u_1+B_{1,2}'u_2$. Nếu $u=As+e$ với $e=(e_1,e_2)$ và
+$r=(e_1,e_2,s)$, thì $\langle b_2,r\rangle=e_2+a_2s=u_2$ và
+$B_1r=e_1+B_{1,2}'e_2+(A_1+B_{1,2}'a_2)s=u_1+B_{1,2}'u_2$, nên $t=\Com(m;r)$
+với $r$ đều bậc ba. Nếu $u$ đều thì $t$ cũng đều, bởi vì
+$(u_1,u_2)\mapsto(u_1+B_{1,2}'u_2,u_2+m)$ là một song ánh.
+\end{proof}
+
+Bây giờ cho $\mathcal A$ xuất ra $(j,\bar r,f)$ với $f\in\Cdiff$,
+$\norm{\bar r}_\infty\le2B$ và $ft^{(j)}_1=B_1\bar r$, và đặt $x=fr_j-\bar r$.
+Khi đó $B_1x=ft_1^{(j)}-ft_1^{(j)}=0$ và $\norm{x}_\infty\le2\kappa+2B<q/2$.
+
+\emph{Trường hợp $x\neq0$.} Một đối thủ M-SIS cấy ma trận của nó làm $B_1'$,
+lấy mẫu $b_2'$, tự sinh mọi $t^{(j)}$ (nên nó biết mọi $r_j$), và xuất ra
+$x$. Do đó $\Pr[x\neq0]\le\Adv^{\MSIS}$.
+
+\emph{Trường hợp $x=0$.} Khi đó $\bar r\equiv fr_j$, nên $r_j$ là đại diện tâm
+hóa của $f^{-1}\bar r\bmod q$. Một bộ phân biệt M-LWE đoán
+$j_0\leftarrow[Q]$, dựng $\mathsf{ck}$ và $t^{(j_0)}$ từ thể hiện của nó bằng
+Bổ đề~\ref{lem:mlwe-instance} (với thông điệp $m_{j_0}$ mà $\mathcal A$
+chọn), sinh các cam kết còn lại một cách trung thực, và xuất ra $1$ khi và chỉ
+khi $\mathcal A$ trả về $j=j_0$ và $r'=\mathrm{center}(f^{-1}\bar r)$ là bậc ba
+với $\Com(m_{j_0};r')=t^{(j_0)}$. Trên một thể hiện thực, nó xuất ra $1$ với
+xác suất ít nhất $\Pr[x=0]/Q$. Trên một thể hiện đều, $t^{(j_0)}$ đều và độc
+lập với $m_{j_0}$, nên một phần mở bậc ba tồn tại với xác suất tối đa
+$|S_1^k|/q^{(n+1)N}=3^{kN}q^{-(n+1)N}$. Do đó
+$\Pr[x=0]\le Q(\Adv^{\MLWE}+3^{kN}q^{-(n+1)N})$. \qed
+
+\subsection{Chứng minh Định lý~\ref{thm:hiding}}
+
+$H_0$ là $\mathsf{IND}^0$. Trong $H_1$, mọi chứng minh trung thực, bao gồm cả
+chứng minh thách thức, đều được mô phỏng: $|H_0-H_1|\le\epszk(Q_P+1,Q_H)$.
+Trong $H_2$, cam kết thách thức được thay bằng một cặp đều; một bộ phân biệt
+giữa $H_1$ và $H_2$ là một bộ phân biệt M-LWE theo Bổ đề~\ref{lem:mlwe-instance}
+với $m=\mathsf{enc}(p_0)$: nó dựng $\mathsf{ck}$ từ thể hiện của nó, sinh các
+cam kết còn lại một cách trung thực, trả lời $\mathcal O_{\mathsf{Disc}}$ và
+$\mathcal O_{\mathsf{Link}}$ cho chúng, và không bao giờ cần tính ngẫu nhiên của
+thách thức vì chứng minh thách thức được mô phỏng và việc tiết lộ cùng liên kết
+của thách thức bị loại trừ. Vậy $|H_1-H_2|\le\Adv^{\MLWE}$. Video stego trong
+$H_2$ là $\mathsf{Write}(\vid,P,E)$ với $P$, $D$, $x$ độc lập với tải trọng
+(được cố định từ một placeholder có độ dài cuối cùng,
+\texttt{video\_pipeline.py:216--227}), và $E$ chỉ chứa $\pid$, $N_s$, một
+$t$ đều và một chứng minh được mô phỏng; do đó $H_2$ độc lập với $b$. Cùng ba
+bước lai đó xuất phát từ $\mathsf{IND}^1$ kết thúc ở cùng $H_2$, điều này cho
+ta cận. Độ dài tải trọng được che giấu bởi vì $\mathsf{enc}$ ánh xạ mọi tải
+trọng dài tối đa 766 byte tới một đa thức và envelope có kích thước cố định. \qed
+
+\subsection{Chứng minh Định lý~\ref{thm:replay}}
+
+Chúng tôi mô hình hóa kho như một bảng tuyến tính hóa được, khóa theo
+$d(N)=\mathrm{SHA256}(\text{tag}\|N)$ (\texttt{zkp\_sessions.py:113--117}).
+Các hàng chỉ được chèn bởi $\mathsf{Issue}$ với một $N$ đều mới
+(\texttt{:132--151}) và chỉ bị xóa một khi đã hết hạn (\texttt{:140--143}).
+Sự chấp nhận đòi hỏi bước tiền kiểm \texttt{is\_active} rồi
+\texttt{consume}, một \texttt{UPDATE} với các điều kiện
+\texttt{consumed\_at IS NULL}, ràng buộc khớp và \texttt{expires\_at>now},
+được commit bên trong \texttt{BEGIN IMMEDIATE}, trả về thành công khi và chỉ
+khi đúng một hàng thay đổi (\texttt{:181--205}).
+
+(i) Sau lần \texttt{consume} thành công đầu tiên của một hàng, điều kiện
+\texttt{consumed\_at IS NULL} vĩnh viễn thất bại cho hàng đó; một lần thành
+công thứ hai cho cùng $N_s$ cần một hàng khác với khóa $d(N_s)$, tức một lần
+phát hành về sau của một $N'$ nào đó với $d(N')=d(N_s)$: hoặc $N'=N_s$ (xác
+suất tối đa $Q_I^22^{-257}$ trên mọi cặp lần phát hành) hoặc một va chạm
+SHA-256. (ii) Bất kỳ hàng nào với khóa $d(N_s^*)$ đều đến từ một lần phát hành
+của một $N$ nào đó với $d(N)=d(N_s^*)$, nên $N_s^*$ đã được phát hành trừ khi
+SHA-256 va chạm; ràng buộc và thời điểm hết hạn là một phần của mệnh đề
+\texttt{WHERE}, được đánh giá tại thời điểm tiêu thụ. (iii) Trường phiên chiếm
+các byte $106$--$137$ (đánh chỉ số từ 0) của mọi phát biểu, và $x^*$ là một
+chuỗi con của điểm $(\pid,x^*,t^*,w^*)$. Một truy vấn thực hiện trước lần phát
+hành $N_s^*$ cố định trường này trước khi $N_s^*$ được rút, nên nó khớp với xác
+suất $2^{-256}$; một cận hợp trên $Q_H$ truy vấn và $Q_I$ phiên cho
+$Q_HQ_I2^{-256}$. \qed
+
+\subsection{Chứng minh Định lý~\ref{thm:auth}}
+
+Gọi $W_a$, $W_b$ là hai trường hợp thắng.
+
+$W_a$: $\mathsf{Pins}$ kiểm chứng $\mathsf{Reg}^*$ dưới $\mathit{pk}_I$
+(\texttt{video\_pipeline.py:146--147}). Nếu các byte ký của nó chưa bao giờ
+được ký qua $\mathcal O_{\mathsf{Reg}}$, thì đó là một chữ ký giả mạo EUF-CMA;
+phép rút gọn chạy toàn bộ thí nghiệm, dùng oracle ký của nó cho
+$\mathcal O_{\mathsf{Reg}}$. Ngược lại $\mathsf{Reg}^*$ là một sổ đăng ký đã ký
+và chứa một mô tả bằng với mô tả đã đăng ký của $t^*$
+(\texttt{:150--153}). Mô tả đó có giá trị băm module-ràng-buộc đã đăng ký, nên
+nó không nằm trong bất kỳ $\Delta$ nào (các mô tả in-band có một giá trị băm
+module khác, trừ khi SHA-256 va chạm trên hai chuỗi module cố định), và nó
+được tính từ một $t'\in T_{\mathsf{reg}}$ nào đó. Vì $t^*\notin T_{\mathsf{reg}}$,
+$t'\neq t^*$ và các mã hóa chuẩn tắc khác nhau, nên
+$\mathrm{SHA256}(B_1'\|b_2'\|t^*)=\mathrm{SHA256}(B_1'\|b_2'\|t')$
+(\texttt{:119--128}) là một va chạm. Do đó
+$\Pr[W_a]\le\Adv^{\mathsf{euf\text{-}cma}}_{\mathsf{ML\text{-}DSA}}+\Adv^{\mathsf{cr}}_{\mathsf{SHA2}}$.
+
+$W_b$: mô phỏng mọi chứng minh trung thực ($\epszk$) và xử lý trường hợp
+điểm-đã-lập-trình như trong Định lý~\ref{thm:se} ($\Adv^{\MSIS}$). Bộ chạy còn
+lại $\mathcal B$ nhận các chứng chỉ trung thực như một thách thức $Q_C$-thể-hiện
+của Bổ đề~\ref{lem:row}, không bao giờ dùng tính ngẫu nhiên của chúng (mọi chứng
+minh đều được mô phỏng, và một truy vấn tiết lộ cho một thể hiện làm hủy lần
+chạy, điều này không ảnh hưởng tới các lần chạy mà $\mathcal A$ thắng với một
+$j$ chưa tiết lộ), và xuất ra chỉ số của truy vấn mới của bên kiểm chứng.
+Bổ đề~\ref{lem:fork} trích xuất một phần mở nới lỏng của $t^*=t_c^{(j)}$, vốn
+là một đối thủ của Bổ đề~\ref{lem:row}, nên
+$\varepsilon_{\mathsf{ext}}\le\Adv^{\mathsf{row}}_{Q_C}$. Cộng các trường hợp
+cho ta định lý.
+
+Một phương án chặt thay thế cho $W_b$ theo phân tích ML-DSA: sau khi thay chứng
+chỉ bằng một cặp đều (M-LWE), một chứng minh được chấp nhận là một nghiệm của
+bài toán SelfTargetMSIS cho $[B_1\,|\,t_1]$ và $\Hfs$~\cite{ref:kls18}, không
+cần tua lại. Chúng tôi phát biểu cận có tua lại vì nó chỉ dùng các thể hiện
+M-SIS và M-LWE đã ước lượng. \qed
+
+\subsection{Các chứng minh cho liên kết (Định lý~\ref{thm:link})}
+
+\begin{lemma}[Tính đúng đắn đặc biệt của chứng minh đẳng thức]
+\label{lem:eq-ss}
+Hai bản ghi được chấp nhận $((w_a,w_b,u),c,z_a,z_b)$ và
+$((w_a,w_b,u),c',z_a',z_b')$ với $c\neq c'$ cho ra các phần mở nới lỏng
+$(\bar r_a,f)$ của $t_a$ và $(\bar r_b,f)$ của $t_b$, $f=c-c'$, với các thông
+điệp bằng nhau.
+\end{lemma}
+\begin{proof}
+Bên kiểm chứng kiểm tra $B_1z_a=w_a+ct_{1,a}$, $B_1z_b=w_b+ct_{1,b}$ và
+$\langle b_2,z_a-z_b\rangle=u+c(t_{2,a}-t_{2,b})$
+(\texttt{equality\_proof.py:135--145}). Trừ hai bản ghi cho ta
+$B_1\bar r_a=ft_{1,a}$, $B_1\bar r_b=ft_{1,b}$ và
+$\langle b_2,\bar r_a-\bar r_b\rangle=f(t_{2,a}-t_{2,b})$ với
+$\bar r_\ast=z_\ast-z_\ast'$, $\norm{\bar r_\ast}_\infty\le2B$. Khi đó
+$\bar m_a-\bar m_b=(t_{2,a}-t_{2,b})-f^{-1}\langle b_2,\bar r_a-\bar r_b\rangle=0$.
+\end{proof}
+
+\emph{Tính đúng đắn.} Mô phỏng $\mathcal O_{\mathsf{Link}}$ ($\epszk$). Nếu
+điểm $H_{\mathsf{eq}}$ của bên kiểm chứng đã được lập trình cho cùng ngữ cảnh và
+cùng các cam kết, thì $c$ là cái đã lập trình và $(z_a,z_b)\neq(z_a^{(i)},z_b^{(i)})$
+với $B_1(z_a-z_a^{(i)})=B_1(z_b-z_b^{(i)})=0$, một nghiệm M-SIS có chuẩn $2B$.
+Ngược lại Bổ đề~\ref{lem:fork}, với oracle bị rẽ nhánh $H_{\mathsf{eq}}$ và
+Bổ đề~\ref{lem:eq-ss} thay cho quan hệ mở, trích xuất các phần mở với một thông
+điệp chung $\bar m$. Các phần mở lần-chạy-thứ-nhất của đối thủ có các thông điệp
+$m_a\neq m_b$, nên $m_a\neq\bar m$ hoặc $m_b\neq\bar m$, và
+Định lý~\ref{thm:binding} áp dụng cho $t_a$ hoặc $t_b$ cho một nghiệm M-SIS.
+Do đó $\varepsilon_{\mathsf{ext}}\le\Adv^{\MSIS}$ trong cận của
+Định lý~\ref{thm:se}.
+
+\emph{Che giấu.} Mô phỏng chứng minh ($\epszk(Q_P+1,Q_H)$), rồi thay $t_a$ và
+$t_b$ bằng các cặp đều, mỗi cái một bước lai M-LWE (Bổ đề~\ref{lem:mlwe-instance};
+tính ngẫu nhiên là độc lập). Trò chơi cuối cùng độc lập với $b$; làm điều tương
+tự xuất phát từ $b=1$ cho $2\epszk+4\Adv^{\MLWE}$.
+
+\emph{Tiết lộ bằng chứng minh.} Chứng minh đẳng thức với $t_b=(0,\mathsf{enc}(p))$
+và $r_b=0$ (một phần mở bậc ba của $t_b$) chứng minh rằng $t_a$ giấu $p$ mà
+không tiết lộ $r_a$: việc trích xuất cho một phần mở nới lỏng $(\bar r_b,f)$ của
+$t_b$ với $B_1\bar r_b=0$, nên $\bar r_b=0$ trừ khi M-SIS bị phá, và khi đó
+$\bar m_b=\mathsf{enc}(p)=\bar m_a$. Đây là bản sửa được đề xuất cho mục~D3.
+\qed
+
+\subsection{Chứng minh Bổ đề~\ref{lem:canon} và Định lý~\ref{thm:integrity}}
+
+\emph{Tính giải mã duy nhất.} Đối với một đoạn mang vật mang, chuỗi được băm là
+thẻ miền theo sau, với mỗi đơn vị NAL, bởi \texttt{"NAL\textbackslash0"} và một
+header 12 byte cố định, rồi hoặc \texttt{"RAW\textbackslash0"}, một độ dài 64
+bit và RBSP, hoặc một dãy \texttt{"BITS\textbackslash0"}, một số đếm bit 64 bit
+và các bit đã đóng gói, xen kẽ với \texttt{"BLOCK\textbackslash0"},
+khóa và độ dài 16 byte, và các mức 64 bit có dấu
+(\texttt{video\_canonicalization.py:234--307}). Bốn thẻ khác nhau ở hai byte
+đầu của chúng, mọi trường đều có độ rộng cố định hoặc có tiền tố độ dài, và phần
+đệm của các bit đã đóng gói được xác định bởi số đếm bit, nên một bộ phân tích
+từ trái sang phải khôi phục toàn bộ dãy. Bộ kết hợp đoạn băm một thẻ, số
+khung-mỗi-đoạn và số đếm đoạn 32 bit, và các bộ ba $(i,f_i,d_i)$ có độ rộng cố
+định (\texttt{blind\_sync\_streaming.py:225--233}); $V$ băm một thẻ và $D$. Do
+đó một khác biệt trong $\Canon$ là một khác biệt trong đầu vào của một trong ba
+tầng SHA-256 mà đầu ra của chúng bằng nhau, tức là một va chạm. Các đoạn mang
+vật mang đúng là các đoạn chứa các vị trí của $P$, nên với $P$ bằng nhau, cả hai
+bên băm mỗi đoạn theo cùng chế độ.
+
+\emph{Những gì được xác định.} Cố định $\Canon$ và $P$. Các đoạn không có vật
+mang được cố định từng byte. Trong một đoạn mang vật mang, mọi trường header NAL
+trong phép tuần tự hóa, mọi RBSP của một đơn vị NAL không có vật mang, và mọi
+bit RBSP bên ngoài các khối vật mang cho tới bit dừng đều được cố định. Mỗi khối
+vật mang được cố định dưới dạng một vector mức ngoại trừ tại các vật mang, nơi
+chỉ giá trị chuẩn hóa $\nu=\mathrm{sgn}(\ell)2\lfloor|\ell|/2\rfloor$ được cố
+định. Pipeline bắt buộc quy tắc ổn định (\texttt{blind\_sync\_streaming.py:268--271};
+các vật mang có $|\ell|\ge4$ và bộ nhúng lật chẵn-lẻ độ lớn), nên
+$\ell=\nu+\mathrm{sgn}(\nu)b$ với $b$ là bit vật mang; đối với vật mang dấu
+trailing-one tùy chọn, $\ell=\pm1$ với dấu làm bit. Các bit vật mang được ghi
+theo thứ tự của $P$ dưới dạng mã hóa đóng-khung-chunk của $E$. Nếu mã hóa đó là
+duy nhất, $E$ cố định các bit và do đó mọi mức vật mang.
+
+\emph{Định lý~\ref{thm:integrity}.} Gọi $(x_h,t,\pi_h)\in L$ là bộ ba trung
+thực. Nếu $(x^*,t,\pi^*)\notin L$, sự kiện được chặn như trong
+Định lý~\ref{thm:auth}, trường hợp $W_b$, với $Q_P$ cam kết trung thực làm các
+thể hiện của Bổ đề~\ref{lem:row}. Ngược lại $x^*=x_h$ và $\pi^*=\pi_h$ (mỗi cam
+kết in-band trung thực xuất hiện trong một bộ ba ngoại trừ với xác suất không
+đáng kể; một chứng chỉ xuất hiện trong nhiều bộ ba, tất cả đều trung thực). Các
+phát biểu bằng nhau cho $|P|$ và $\mathrm{SHA256}(P)$ bằng nhau, do đó
+$P^*=P_h$ trừ khi SHA-256 va chạm (các vị trí được băm dưới dạng JSON chuẩn tắc
+của các bộ ba số nguyên), và $V$ bằng nhau, do đó $\Canon$ bằng nhau theo phần
+đầu. Envelope là $E^*=\texttt{magic}\|1\|\pid\|N_s\|t\|\pi^*$, và bộ phân tích
+của nó chỉ chấp nhận đúng bố cục này (\texttt{video\_proof.py:142--153, 218--228}),
+nên $E^*=E_h$. \qed
+
+\subsection{Tính đầy đủ}
+
+Một lần thử được chấp nhận thỏa $B_1z-ct_1=B_1y+cB_1r-cB_1r=w$, và đối với chứng
+minh đẳng thức $\langle b_2,z_a-z_b\rangle-c(t_{2,a}-t_{2,b})=\langle b_2,y_a-y_b\rangle$
+bởi vì $t_{2,a}-t_{2,b}=\langle b_2,r_a-r_b\rangle$ với các thông điệp bằng
+nhau. Theo Bổ đề~\ref{lem:hvzk}, số lần thử là hình học với tham số
+$p_{\mathrm{acc}}$ (trung bình $5.89$ với \texttt{bdlop-open-128-v3}) cho chứng
+minh mở và $p_{\mathrm{acc}}^2$
+(trung bình $34.7$) cho chứng minh đẳng thức. Với các ngưỡng $\Amax=512$
+(\texttt{opening\_proof.py:33}) và $\Amax=4\,096$
+(\texttt{equality\_proof.py:50}), bên chứng minh thất bại với xác suất lần lượt
+là $2^{-137.5}$ và $2^{-173.0}$ (với \texttt{bdlop-open-128-v2}: trung bình
+$5.23$ và $27.4$, $2^{-156.7}$ và $2^{-220.0}$). Dưới ngưỡng chung 512 mà mã được rà soát đã
+dùng, chứng minh đẳng thức thất bại với xác suất $2^{-35.0}$ cho
+\texttt{bdlop-open-128-v1} (trung bình $4.65$ và $21.6$); đây là mục~D4.
+
+\section{Đối chiếu đặc tả và hiện thực}
+\label{app:code-check}
+
+Mỗi mục liệt kê tính chất được dựa vào ở trên và nơi phần hiện thực thực hiện
+nó, tại commit \texttt{ea96d60}. Các đường dẫn là tương đối so với
+\texttt{VideoLevel/src}; \texttt{opening\_proof.py}, \texttt{equality\_proof.py},
+\texttt{bdlop.py}, \texttt{params.py}, \texttt{ring.py}, \texttt{codec.py},
+\texttt{sampling.py}, \texttt{video\_proof.py}, \texttt{video\_pipeline.py}
+và \texttt{cli.py} nằm trong \texttt{lattice\_zk/}.
+
+\begin{enumerate}
+\item \emph{Phát biểu.} Thứ tự và độ rộng các trường: \texttt{u16} phiên bản,
+  $\mathit{rid}$, $\pid$, root, \texttt{u64} epoch, $N_s$, chính sách codec,
+  hồ sơ vật mang, \texttt{u64} số đếm vật mang, giá trị băm các vị trí, $V$;
+  mỗi digest được kiểm tra là 32 byte (\texttt{video\_proof.py:58--77}).
+  Khớp với đặc tả, \S3.6. \textbf{Nhất quán.}
+\item \emph{Đầu vào Fiat--Shamir.} SHAKE-256 trên thẻ, $\pid$,
+  \texttt{u64}$(|x|)\|x$, cam kết đầy đủ (6\,720 byte) và $w$ dưới dạng các
+  từ 64 bit big-endian; đầu ra 32 byte
+  (\texttt{opening\_proof.py:42--50}). Chỉ $x$ có tiền tố độ dài; các trường
+  khác có độ dài được cố định bởi $\pid$. Chứng minh đẳng thức: tương tự với
+  cả hai cam kết và $(w_a,w_b,u)$ (\texttt{equality\_proof.py:40--51}).
+  \textbf{Nhất quán}; cụm ``with length prefixes'' của đặc tả (\S4.7)
+  đã thiếu chính xác và đã được chỉnh sửa.
+\item \emph{Phòng hộ (hedging).} $K=\mathrm{SHA3}(e\|x,t,r\text{ có tiền tố độ dài})$
+  (\texttt{opening\_proof.py:53--63,99--100}). \textbf{Nhất quán} (xem D7).
+\item \emph{Các bộ lấy mẫu.} Mặt nạ: đều chính xác trên $[-\gamma+1,\gamma]$
+  (các lần rút 18 bit dưới $2\gamma=2^{18}$, \texttt{sampling.py:60--66});
+  thách thức: các bit dấu rồi Fisher--Yates với loại bỏ chính xác, như trong
+  ML-DSA \textsf{SampleInBall} (\texttt{:69--81}); tính ngẫu nhiên bậc ba bằng
+  loại bỏ trên các lần rút 2 bit (\texttt{:54--57}). \textbf{Nhất quán} với
+  tính đều được dùng trong các Bổ đề~\ref{lem:hvzk} và~\ref{lem:fork}.
+\item \emph{Kiểm chứng.} Độ dài chứng minh chính xác, các đáp ứng đã đóng gói
+  dưới $2B+1$, phần đệm bằng không, $w'$ được tính lại, so sánh hạt giống
+  trong thời gian hằng (\texttt{opening\_proof.py:118--138}). Phần đóng gói
+  không có bit đệm nào ở các tham số này, nên mã hóa chứng minh là chuẩn tắc.
+  \textbf{Nhất quán.}
+\item \emph{Kiểm tra tham số.} Số nguyên tố $q\equiv5\pmod8$, $2\sqrt2<\sqrt q$,
+  $2\cdot8\kappa B<q$ (\texttt{params.py:37--54}, \texttt{ring.py:52--58});
+  các mục ghim sản xuất đòi hỏi $|\Cset|\ge2^{256}$
+  (\texttt{params.py:127--130}, \texttt{video\_pipeline.py:144--145}).
+  \textbf{Nhất quán.}
+\item \emph{Envelope.} In-band: độ dài chính xác, magic \texttt{ZKLB}, phiên
+  bản, $\pid$ đã ghim, cam kết chuẩn tắc ($<q$ mỗi hệ số), chứng minh
+  (\texttt{video\_proof.py:142--153}); phiên trong header phải bằng phiên của
+  phát biểu (\texttt{:183}). Đã đăng ký: \texttt{ZKLR}, chỉ header và chứng
+  minh, cam kết đã ghim (\texttt{:218--244}). \textbf{Nhất quán} với \S3.7.
+\item \emph{Các phiên.} Ngữ nghĩa dùng-một-lần như trong chứng minh
+  Định lý~\ref{thm:replay}; ràng buộc $\mathsf{bind}(\mathsf{pins})$ băm
+  $\pid$, $\mathit{rid}$, root, epoch, chính sách codec và hồ sơ
+  (\texttt{video\_pipeline.py:166--172}), nên trong chế độ đã đăng ký nó cũng
+  phụ thuộc vào chứng chỉ thông qua $\mathit{rid}$. Chế độ không trạng thái đòi
+  hỏi một \texttt{expected\_session} tường minh (\texttt{:262--263}).
+  \textbf{Nhất quán.}
+\item \emph{Sổ đăng ký.} ML-DSA-65 trên một mã hóa JSON chuẩn tắc có gắn thẻ;
+  mô tả đã đăng ký băm khóa và chứng chỉ
+  (\texttt{video\_pipeline.py:109--131}, \texttt{zkp\_registry.py:128--147}).
+  \textbf{Nhất quán}, nhưng xem D2.
+\item \emph{Digest chuẩn tắc.} Như mô tả trong
+  Mục~\ref{sec:sec-integrity}; đặc tả (\S3.6) đã mô tả $D$ như một digest
+  luồng-đơn và đã được chỉnh lại thành dạng phân đoạn.
+\item \emph{Thẻ miền.} Các thẻ SHAKE-256 \texttt{.../bdlop-open/v1/\{key,
+  randomness, fiat-shamir, mask\}\textbackslash0},
+  \texttt{.../bdlop-equal/v1/\{fiat-shamir, mask\}\textbackslash0} và
+  \texttt{.../challenge-poly/v1\textbackslash0} mỗi cái kết thúc bằng byte NUL
+  duy nhất và đôi một phân biệt, do đó không-tiền-tố. \textbf{Nhất quán.}
+\end{enumerate}
+
+\subsection{Các điểm khác biệt và lỗ hổng}
+
+\begin{description}
+\item[D1 (trung bình): các bit vật mang có thể bị uốn nắn với một chunk đơn lẻ.]
+  \texttt{blind\_payload\_chunks.py:12,84--137} chấp nhận một tập một-chunk cho
+  bất kỳ \texttt{chunk\_size} nào trong $[|E|,65\,535]$, và bên kiểm chứng
+  không bao giờ so sánh cách chia chunk trích xuất được với
+  \texttt{profile.chunk\_bytes} đã ghim (\texttt{video\_pipeline.py:}
+  \texttt{267--303}). Khi kích thước chunk của hồ sơ ít nhất bằng độ dài
+  envelope, một đối thủ có thể viết lại trường 16 bit và CRC-32 bên ngoài: tối
+  đa 48 hệ số vật mang thay đổi $\pm1$ trong khi $E$, $P$ và $D$ không đổi, và
+  video được chấp nhận. Việc viết lại 8\,000 thành 20\,000 đã thay đổi 21 bit
+  vật mang trong một phép kiểm trực tiếp các hàm đóng khung. Điều này mâu thuẫn
+  với mục tiêu (iii) của mô hình đe dọa (``mọi thay đổi đối với các vật mang
+  đều bị từ chối''). Khắc phục: bên kiểm chứng tính lại
+  $\mathsf{Enc}_{\mathsf{prof}}(E)$, các chunk của $E$ dưới kích thước chunk
+  đã ghim, và đòi hỏi nó bằng các mảnh trích xuất được (hoặc đòi hỏi trường
+  header bằng kích thước đã ghim); thêm một kiểm thử phủ định.
+\item[D2 (trung bình): không có danh tính bên nắm giữ trong sổ đăng ký đã ký.] Mô
+  tả đã đăng ký (\texttt{video\_pipeline.py:109--131}; tập trường
+  \texttt{zkp\_registry.py:29--35}) ràng buộc một cam kết chứng chỉ, chứ không
+  phải một bên nắm giữ. ``Chỉ bên nắm giữ chứng chỉ mới có thể tạo chứng minh''
+  đúng cho từng cam kết; người đó là ai thì không được chữ ký ML-DSA bao phủ.
+  Khắc phục: thêm một định danh bên nắm giữ (hoặc digest của nó) vào mô tả đã
+  đăng ký.
+\item[D3 (trung bình): việc tiết lộ trao đi cam kết.]
+  \texttt{verify\_disclosure} lấy tính ngẫu nhiên
+  (\texttt{video\_proof.py:84--89,188--197}). Khi đó bên nhận có thể tạo các
+  chứng minh mở mới cho cam kết đó trên các phát biểu mới, tức các video in-band
+  được chấp nhận với cam kết của người tạo, hoặc mạo danh một bên nắm giữ nếu
+  một chứng chỉ được tiết lộ. Khắc phục: tiết lộ $p$ bằng chứng minh đẳng thức
+  đối chiếu với $(0,\mathsf{enc}(p))$ và tính ngẫu nhiên bằng không, ràng buộc
+  vào một ngữ cảnh tiết lộ (chứng minh ở trên).
+\item[D4 (thấp): tính đầy đủ của chứng minh đẳng thức $2^{-35}$.]
+  \texttt{equality\_proof.py:29,83} tái dùng $\Amax=512$ với sự chấp nhận
+  $p_{\mathrm{acc}}^2$ (các con số cho \texttt{bdlop-open-128-v1}, bộ được rà
+  soát; $2^{-27.5}$ cho \texttt{bdlop-open-128-v2}). Khắc phục: một ngưỡng
+  riêng, ví dụ 4\,096 lần thử ($\approx2^{-280}$ cho v1, $2^{-220}$ cho v2);
+  một ngưỡng lớn hơn không ảnh hưởng tới tính không tiết lộ tri thức vì sự chấp
+  nhận độc lập với nhân chứng.
+\item[D5 (thấp): phạm vi của digest chuẩn tắc.] Digest được lấy trên các tệp đã
+  phân đoạn bằng ffmpeg (\texttt{blind\_sync\_streaming.py:117--215}); các đoạn
+  không có vật mang được băm như các tệp thô mà không có thẻ miền
+  (\texttt{:236--241,358,549}); các bit RBSP sau bit dừng của một đơn vị NAL IDR
+  có mang vật mang bị loại trừ (\texttt{video\_canonicalization.py:}
+  \texttt{279, 303, 310--317});
+  các khối vật mang được băm như các vector mức; chuỗi chính sách codec
+  (\texttt{video\_pipeline.py:25,98--99}) không ghim phiên bản của bộ phân
+  đoạn. Không điều nào phá vỡ Định lý~\ref{thm:integrity}, nhưng mỗi điều mở
+  rộng tập các thay đổi không được ràng buộc được liệt kê trong
+  Mục~\ref{sec:sec-integrity}. Khắc phục: gắn thẻ các digest đoạn-thô, băm toàn
+  bộ RBSP của các đơn vị NAL vật mang, và ghim hoặc thay bộ phân đoạn.
+\item[D6 (thấp): API không gắn các mục ghim với chứng chỉ.]
+  \texttt{verify\_video\_proof} chấp nhận \texttt{pins} và \texttt{credential}
+  một cách riêng rẽ (\texttt{video\_pipeline.py:250--265}) và không kiểm tra
+  rằng \texttt{pins.relation\_id} là quan hệ của chứng chỉ đó. CLI dẫn xuất cả
+  hai cùng nhau (\texttt{cli.py:98--107}), nhưng một bên gọi ghim một chứng chỉ
+  và truyền vào một chứng chỉ khác sẽ kiểm chứng một chứng chỉ chưa đăng ký.
+  Khắc phục: tính lại mô tả của \texttt{credential} và so sánh các định danh
+  quan hệ bên trong \texttt{verify\_video\_proof}.
+\item[D7 (thông tin): hàm băm phòng hộ không có thẻ miền.]
+  \texttt{opening\_proof.py:59} băm $e\|\dots$ một cách trực tiếp. Việc tách
+  biệt khỏi các cách dùng SHA3-256 có gắn thẻ dựa vào việc $e$ là đều; hãy
+  thêm một thẻ.
+\item[D8 (thông tin): các cam kết chưa rút gọn.] Các đối tượng
+  \texttt{Commitment} được dựng mà không qua \texttt{from\_bytes} có thể giữ
+  các hệ số trong $[q,2^{30})$, điều mà \texttt{pack\_uints} chấp nhận
+  (\texttt{codec.py:10--16}). Các envelope không bị ảnh hưởng (bộ giải mã của
+  chúng kiểm tra $<q$); các chứng chỉ đã ghim được nạp bởi các đường mã khác
+  thì có. Khắc phục: kiểm tra khoảng trong \texttt{Commitment}.
+\item[D9 (thông tin): một khóa toàn cục.] $\mathsf{ck}$ được mở rộng từ một hạt
+  giống công khai cố định (\texttt{params.py:133--149}); mọi người dùng chia sẻ
+  một thể hiện M-SIS/M-LWE, nên việc tính toán trước đối với nó được phân bổ
+  đều (amortize).
+\item[D10 (thông tin):] \texttt{verify\_statement\_binding} mã hóa cứng bộ
+  \texttt{lazer-v1} (\texttt{zkp\_registry.py:206--210}) và không thể phục vụ
+  \texttt{bdlop-open-v1}; đường BDLOP dùng \texttt{pins\_from\_registry}.
+\item[D11 (thông tin): cách diễn đạt trong đặc tả.] \S4.5 đã viết song ánh là
+  $(t_1,t_2)\mapsto(t_1-B_{1,2}'t_2,t_2)$; ánh xạ đúng dùng $t_2-m$
+  (Bổ đề~\ref{lem:mlwe-instance}). Đã sửa. \S4.2 trích dẫn một ``ML-DSA
+  specification, Appendix~B'' cho lập luận không tiết lộ tri thức; tham chiếu
+  này cần được kiểm tra.
+\end{description}
+
+\paragraph{Trạng thái sau rà soát.} D1--D4 và D6 đã được sửa trong mã được đánh
+giá (\texttt{benchmark/results/}), mỗi cái kèm một kiểm thử phủ định: bên kiểm
+chứng so sánh các chunk trích xuất được với cách chia chunk chuẩn tắc của $E$
+dưới kích thước chunk đã ghim (D1); mô tả đã đăng ký có thể ràng buộc một digest
+định-danh-bên-nắm-giữ (D2); việc tiết lộ là chứng minh đẳng thức với tính ngẫu
+nhiên bằng không của Mục~\ref{sec:sec-soundness} và API làm lộ tính ngẫu nhiên
+đã bị gỡ bỏ (D3); chứng minh đẳng thức có ngưỡng 4\,096 lần thử riêng của nó
+(D4); và \texttt{verify\_video\_proof} tính lại định danh quan hệ của các tham
+số, hồ sơ, chứng chỉ và định danh bên nắm giữ được cung cấp và từ chối các mục
+ghim không khớp (D6). D5, D7 và D8 cùng câu hỏi của người rà soát về việc thực
+thi độ-mạnh-sản-xuất được đóng lại trong một vòng thứ hai, lại một lần nữa mỗi
+cái kèm các kiểm thử phủ định (\texttt{src/runtest/test\_hardening\_d5\_d7\_d8.py}).
+D7: khóa mặt nạ được phòng hộ băm một thẻ miền, nhãn giao thức
+(chứng minh mở, đẳng thức hoặc nhị phân) và định danh tham số trước phần
+entropy. Chỉ \texttt{bdlop-open-128-v1} giữ cách dẫn xuất không gắn thẻ, nên
+các vector câu-trả-lời-đã-biết của nó không đổi; các vector
+\texttt{bdlop-open-128-v2} và chứng minh nhị phân đã được tạo lại (các cam kết
+không đổi). Bên kiểm chứng không bao giờ tính lại một mặt nạ, nên các chứng minh
+từ cả hai cách dẫn xuất đều kiểm chứng được, điều mà các kiểm thử kiểm tra. D8:
+một \texttt{Commitment} mang theo bộ tham số của nó và hàm khởi tạo của nó từ
+chối các hệ số ngoài $[0,q)$ và các hình dạng sai, lưu các bản sao chỉ-đọc; các
+bên kiểm chứng vẫn kiểm tra lại các đối tượng được dựng quanh hàm khởi tạo. Độ
+mạnh sản xuất: mọi bên kiểm chứng ở mức ứng dụng (\texttt{verify\_video\_proof},
+các bên kiểm chứng envelope, tiết lộ và liên kết, và
+\texttt{pins\_from\_registry}) từ chối một bộ tham số có không gian thách thức
+dưới $2^{256}$ trừ khi bên gọi đặt \texttt{allow\_toy\_parameters}; các mục ghim
+dựng tay với bộ đồ chơi bị từ chối. D5 được đóng lại bằng một chính sách codec
+mới, chọn-tham-gia (v2) có định danh riêng, nên nó thay đổi các định danh hồ sơ,
+chính sách, quan hệ và phát biểu, trong khi chính sách codec v1 vẫn giống hệt
+từng byte cho các video hiện có (các định danh và digest đã ghi được kiểm thử).
+Dưới v2: (a) một đoạn không có vật mang được băm với một thẻ miền và độ dài của
+nó và mọi digest đoạn được gắn kiểu trong digest kết hợp; (b) một đơn vị NAL IDR
+có mang vật mang được băm trên toàn bộ RBSP của nó cùng độ dài, nên các bit
+không sau bit dừng được ràng buộc (dưới v1, một byte không được nối thêm ở đó
+được chấp nhận; dưới v2 nó bị từ chối, qua tầng vận chuyển H.264 thực); (c) sự
+phân đoạn được ghim: các đoạn phải đúng là phân hoạch theo đơn vị truy cập
+(access-unit) của đầu vào, so sánh từng byte, nên digest là một hàm chỉ của đầu
+vào và một bộ phân đoạn cắt ở chỗ khác sẽ thất bại theo hướng đóng. Một lần chạy
+\texttt{bdlop-open-128-v2} đã đăng ký trên một đoạn cắt CIF 200 khung dưới v2
+đã kiểm chứng được chỉ từ video, và phiên bị phát lại, một thay đổi một bit và
+đơn vị NAL vật mang bị mở rộng bằng số không đều bị từ chối
+(\texttt{benchmark/results/q2/hardening\_e2e\_container\_cif\_200f\_v2.json} ở commit \texttt{861bc54}; tệp không còn trong cây hiện tại, hành vi này được \texttt{src/runtest/test\_hardening\_d5\_d7\_d8.py} kiểm lại).
+Phiên bản ffmpeg không được băm, vì điều đó sẽ ràng buộc bản cài đặt của bên
+kiểm chứng thay vì video. Các khối vật mang vẫn được băm như các vector mức,
+đó chính là điều cho phép chứng minh ràng buộc video mà không phụ thuộc vào
+chính các bit của nó. D9--D11 vẫn như đã mô tả.

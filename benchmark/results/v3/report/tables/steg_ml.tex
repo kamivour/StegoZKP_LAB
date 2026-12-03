@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\caption{Learned steganalysis on modified frames (P\_E = 0.5 is chance).}
+\label{tab:steg-ml}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+Protocol & Features / detector & P\_E & AUC \\
+\midrule
+paired\_half\_split & coefficient/logistic & 0.422 & 0.599 \\
+paired\_half\_split & coefficient/fld\_ensemble & 0.406 & 0.623 \\
+paired\_half\_split & pixel/logistic & 0.410 & 0.619 \\
+paired\_half\_split & pixel/fld\_ensemble & 0.411 & 0.636 \\
+paired\_half\_split & combined/logistic & 0.405 & 0.619 \\
+paired\_half\_split & combined/fld\_ensemble & 0.370 & 0.675 \\
+leave\_one\_clip\_out & coefficient/logistic & 0.439 & 0.568 \\
+leave\_one\_clip\_out & coefficient/fld\_ensemble & 0.423 & 0.594 \\
+leave\_one\_clip\_out & pixel/logistic & 0.448 & 0.549 \\
+leave\_one\_clip\_out & pixel/fld\_ensemble & 0.443 & 0.556 \\
+leave\_one\_clip\_out & combined/logistic & 0.451 & 0.551 \\
+leave\_one\_clip\_out & combined/fld\_ensemble & 0.422 & 0.593 \\
+\bottomrule
+\end{tabular}}
+\end{table}

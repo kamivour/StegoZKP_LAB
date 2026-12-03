@@ -1,0 +1,61 @@
+{
+  "parameter_set": "bdlop-open-128-v3",
+  "parameter_id": "5544ab987c622c71fa3bad19e19b33fe1a68edd199cbecab1bbb3becbd47c593",
+  "runs": 30,
+  "host": {
+    "machine": "AMD64",
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "python": "3.12.13",
+    "system": "Windows-11-10.0.26200-SP0"
+  },
+  "sizes_bytes": {
+    "commitment": 7680,
+    "opening_proof": 8672,
+    "equality_proof": 17312,
+    "in_band_envelope": 16421,
+    "baseline_groth16_proof": 129,
+    "baseline_ML-DSA-44_signature": 2420,
+    "baseline_ML-DSA-65_signature": 3309
+  },
+  "timings_ms": {
+    "commit": {
+      "mean": 18.24,
+      "median": 17.45,
+      "p95": 19.66,
+      "max": 36.73
+    },
+    "prove": {
+      "mean": 149.31,
+      "median": 144.04,
+      "p95": 329.94,
+      "max": 371.44
+    },
+    "verify": {
+      "mean": 17.88,
+      "median": 17.75,
+      "p95": 18.96,
+      "max": 19.63
+    },
+    "equality_prove": {
+      "mean": 1421.61,
+      "median": 1110.16,
+      "p95": 5098.58,
+      "max": 6039.69
+    },
+    "equality_verify": {
+      "mean": 39.85,
+      "median": 37.39,
+      "p95": 64.83,
+      "max": 67.73
+    }
+  },
+  "mean_attempts": {
+    "prove": 6.63,
+    "equality_prove": 33.83
+  },
+  "expected_attempts": {
+    "prove": 5.89,
+    "equality_prove": 34.67
+  },
+  "note": "single-threaded pure-Python reference implementation; not constant time"
+}

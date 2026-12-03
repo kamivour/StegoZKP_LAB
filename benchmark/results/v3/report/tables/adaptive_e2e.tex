@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Direct vs.\ syndrome-trellis coded magnitude carriers (registered envelope, 200-frame CIF QP\,22 cuts); every run verifies from the video alone.}
+\label{tab:adaptive-e2e}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lllllllll}
+\toprule
+Clip & Coding & Carriers & Changes & Changes/bit & PSNR mod. (dB) & Worst (dB) & Embed (s) & Verify (s) \\
+\midrule
+coastguard & direct & 70816 & 35480 & 0.507 & 41.26 & 33.16 & 227 & 106 \\
+coastguard & STC uniform & 108994 & 19798 & 0.283 & 43.70 & 35.22 & 224 & 105 \\
+coastguard & STC texture & 108994 & 22195 & 0.317 & 42.92 & 34.29 & 231 & 106 \\
+container & direct & 70816 & 35505 & 0.508 & 44.37 & 35.40 & 179 & 81 \\
+container & STC uniform & 149305 & 16587 & 0.237 & 45.83 & 36.56 & 175 & 82 \\
+container & STC texture & 149305 & 20473 & 0.293 & 44.65 & 34.53 & 185 & 83 \\
+deadline & direct & 70816 & 35521 & 0.508 & 39.38 & 31.28 & 186 & 85 \\
+deadline & STC uniform & 142661 & 16911 & 0.242 & 41.64 & 33.32 & 184 & 86 \\
+deadline & STC texture & 142661 & 20487 & 0.293 & 39.61 & 30.73 & 190 & 86 \\
+\bottomrule
+\end{tabular}}
+\end{table}

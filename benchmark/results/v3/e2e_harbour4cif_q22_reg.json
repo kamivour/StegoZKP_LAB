@@ -1,0 +1,62 @@
+{
+  "blind_video_only_verification": true,
+  "carrier": "magnitude",
+  "carrier_contract": "stable-carriers-video-only-v1",
+  "carrier_profile_id": "2afd090ba3a8ed0e6c2150f24a0838bf30d0ccd1cae75a163284651c6792fd12",
+  "carriers_used": 70520,
+  "chunk_bytes": 5883,
+  "codec_policy": "h264-baseline-cavlc/canonical-h264-carrier-normalized-sha256-v2/full-rbsp/tagged-raw-segments/segmentation=annexb-access-unit-exact-partition-v1",
+  "codec_policy_id": "80b3ee07de79d617ddc9b6d59955063f324f42ee35bc6c1d0066590069067b43",
+  "commitment_bytes_in_video": 0,
+  "credential_linkage": null,
+  "decoded_quality": {
+    "psnr_average_db": 48.726852,
+    "psnr_is_lossless": false,
+    "ssim_all": 0.999925
+  },
+  "envelope_bytes": 8741,
+  "expected_envelope_bytes": 8741,
+  "frame_quality": {
+    "frames": 600,
+    "frames_modified": 200,
+    "frames_modified_fraction": 0.3333,
+    "luma_psnr_all_frames_db": 46.966,
+    "luma_psnr_modified_frames_db": 42.195,
+    "luma_psnr_worst_frame_db": 34.823
+  },
+  "frames_per_segment": 100,
+  "gop_policy": "all-intra",
+  "input_video": "harbour_4cif_q22_g1.h264",
+  "input_video_sha256": "89cb21e912cac144e5d8236eef4d75ea4984847023e362662e5e50a246953faf",
+  "mode": "registered-commitment",
+  "output_video_sha256": "a4414bdc2cdf1898a2134ae518654175b5c61e2ec1fe2e0f24a4ed00c9879060",
+  "p_slice_tamper_reason": null,
+  "p_slice_tamper_rejected": null,
+  "parameter_id": "5544ab987c622c71fa3bad19e19b33fe1a68edd199cbecab1bbb3becbd47c593",
+  "parameter_set": "bdlop-open-128-v3",
+  "payload_absent_from_output": true,
+  "payload_range_bytes": null,
+  "proof_bytes": 8672,
+  "protocol": "bdlop-open-v1 in-band H.264 CAVLC",
+  "replay_rejected": true,
+  "security_status": "research prototype; self-implemented published protocol; unaudited",
+  "segments_used": 2,
+  "slice_nal_comparison": {
+    "idr_slices": 600,
+    "idr_slices_changed": 200,
+    "nal_count_matches": true,
+    "nal_units": 1801,
+    "non_idr_slices": 0,
+    "non_idr_slices_identical": 0,
+    "other_nal_units_changed": 0
+  },
+  "statement_id": "64e43b9c0fd31a36da971778744d905787c5f389e3b498d584fe2dc74927ac29",
+  "tamper_reason": "proof, statement binding, or session challenge rejected",
+  "tamper_rejected": true,
+  "timings_s": {
+    "embed_s": 514.847,
+    "verify_s": 244.402
+  },
+  "trailing_rbsp_zero_tamper": null,
+  "verify_reason": "ok"
+}

@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Comparison with baseline proof and signature schemes.}
+\label{tab:baselines}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lllllll}
+\toprule
+Scheme & PQ & ZK & In-video bytes & Prove (ms) & Verify (ms) & Setup \\
+\midrule
+BDLOP (this work, registered) & yes & yes & 8741 & 137 & 18.1 & transparent \\
+BDLOP (this work, in-band) & yes & yes & 16421 & 137 & 18.1 & transparent \\
+Groth16 (BN254, re-run, snarkjs CPU) & no & yes & 129 & 767 & 392 & trusted, per circuit \\
+ML-DSA-44 (signature) & yes & no & 2420 & 5.7 & 0.10 & none \\
+ISW21 (recorded) & broken KS assumption & stat. 2^-40 & 23907 & 328 & 0.6 & trusted, designated verifier \\
+\bottomrule
+\end{tabular}}
+\end{table}

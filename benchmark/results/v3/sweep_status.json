@@ -1,0 +1,138 @@
+[
+  {
+    "name": "container_cif_q22_reg",
+    "e2e": true,
+    "steg": true,
+    "mlfeat": true
+  },
+  {
+    "name": "coastguard_cif_q22_reg",
+    "e2e": true,
+    "steg": true,
+    "mlfeat": true
+  },
+  {
+    "name": "hall_cif_q22_reg",
+    "e2e": true,
+    "steg": true,
+    "mlfeat": true
+  },
+  {
+    "name": "city_cif_q22_reg",
+    "failed": "capacity"
+  },
+  {
+    "name": "deadline_cif_q22_reg",
+    "e2e": true,
+    "steg": true,
+    "mlfeat": true
+  },
+  {
+    "name": "coastguard3000f_q22_reg",
+    "e2e": true,
+    "steg": true,
+    "mlfeat": true
+  },
+  {
+    "name": "container_cif_q22_inband",
+    "e2e": true,
+    "steg": true,
+    "mlfeat": false
+  },
+  {
+    "name": "container_cif_q18_reg",
+    "e2e": true,
+    "steg": true,
+    "mlfeat": false
+  },
+  {
+    "name": "container_cif_q18_inband",
+    "e2e": true,
+    "steg": true,
+    "mlfeat": false
+  },
+  {
+    "name": "container_cif_q22_reg_t1",
+    "e2e": true,
+    "steg": true,
+    "mlfeat": true
+  },
+  {
+    "name": "coastguard_cif_q22_reg_t1",
+    "e2e": true,
+    "steg": true,
+    "mlfeat": true
+  },
+  {
+    "name": "city_cif_q22_reg_t1",
+    "e2e": true,
+    "steg": true,
+    "mlfeat": true
+  },
+  {
+    "name": "hall_monitor_cif_q22_reg_t1",
+    "e2e": true,
+    "steg": true,
+    "mlfeat": true
+  },
+  {
+    "name": "container_cif_q22_reg_t1_spread",
+    "e2e": true,
+    "steg": true,
+    "mlfeat": true
+  },
+  {
+    "name": "coastguard_cif_q22_reg_t1_spread",
+    "e2e": true,
+    "steg": true,
+    "mlfeat": true
+  },
+  {
+    "name": "hall_cif_q22_reg_t1_spread",
+    "e2e": true,
+    "steg": true,
+    "mlfeat": true
+  },
+  {
+    "name": "container_cif_q22_reg_t1v2_spread",
+    "e2e": true,
+    "steg": true,
+    "mlfeat": false
+  },
+  {
+    "name": "city4cif_q22_reg",
+    "e2e": true,
+    "steg": true,
+    "mlfeat": true
+  },
+  {
+    "name": "harbour4cif_q22_reg",
+    "e2e": true,
+    "steg": true,
+    "mlfeat": true
+  },
+  {
+    "name": "harbour4cif_q22_inband",
+    "e2e": true,
+    "steg": true,
+    "mlfeat": false
+  },
+  {
+    "name": "city4cif_q18_reg",
+    "e2e": true,
+    "steg": true,
+    "mlfeat": false
+  },
+  {
+    "name": "crew4cif_q18_reg",
+    "e2e": true,
+    "steg": true,
+    "mlfeat": true
+  },
+  {
+    "name": "soccer4cif_q22_reg_s2",
+    "e2e": true,
+    "steg": true,
+    "mlfeat": true
+  }
+]
